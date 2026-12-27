@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse Phase Character Builder - Core Rules Only - Version 1</title>
+<meta name="claude:search" content="A step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ece7,#0c1110);--pan:light-dark(#fff,#151c1b);--pan2:light-dark(#f4f6f2,#1b2422);--ink:light-dark(#101513,#e4eae7);--mut:light-dark(#56625d,#97a49f);--line:light-dark(#d3d8d2,#29332f);--acc:light-dark(#d63b20,#ff6a4d);--acc2:light-dark(#fbe3dc,#3a1d17);--sup:light-dark(#0d5b5f,#62bdb9);--sup2:light-dark(#dcefee,#122d2d);--ok:light-dark(#2d7a3a,#7ccf8a);--warn:light-dark(#a35d00,#f0b35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:230px minmax(0,1fr) 270px;min-height:100vh}
+#nav{background:var(--ink);color:var(--bg);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#nav h1{font-size:22px;color:var(--bg);padding:0 8px 4px}
+#nav .sub{font-size:13px;opacity:.7;padding:0 8px 14px}
+#nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:15px;color:inherit}
+#nav button .n{font:600 13px "Chakra Petch",system-ui,sans-serif;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;flex:none;opacity:.75}
+#nav button.on{background:var(--acc);color:#fff}
+#nav button.on .n{opacity:1}
+#nav button.done .n{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#nav button.bad .n{border-color:var(--acc);color:var(--acc)}
+#main{padding:26px clamp(16px,3vw,40px) 120px}
+#side{background:var(--pan);border-left:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+@media(max-width:1100px){#app{grid-template-columns:minmax(0,1fr)}#nav{position:sticky;top:0;height:auto;z-index:5;padding:8px;display:flex;gap:4px;overflow-x:auto}#nav h1,#nav .sub{display:none}#navlist{display:flex;gap:4px}#nav button{width:auto;flex:none;white-space:nowrap}#side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:46vh;border-left:0;border-top:2px solid var(--ink);z-index:6;padding:10px 14px}#side.min .more{display:none}#main{padding-bottom:180px}}
+</style>
+<div id="app">
+<nav id="nav" aria-label="Steps"><h1>Eclipse Phase</h1><div class="sub">Character Builder · Core Rules Only · Version 1</div><div id="navlist"></div></nav>
+<main id="main"><p id="loading">Loading the rules…</p></main>
+<aside id="side" aria-label="Budget"></aside>
+</div>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:6px}
+.head h2{font-size:clamp(32px,4vw,46px)}
+.kick{font:600 14px "Chakra Petch",system-ui,sans-serif;color:var(--acc)}
+.lede{color:var(--mut);max-width:68ch;margin:8px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.card{background:var(--pan);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;min-height:84px;display:flex;flex-direction:column;gap:4px}
+.card b{font:600 18px "Chakra Petch",system-ui,sans-serif}
+.card small{color:var(--mut);font-size:13px;line-height:1.35}
+.card.on{border-color:var(--acc);background:var(--acc2);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.card .tag{font-size:13px;color:var(--sup);font-weight:600}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.panel h3{font-size:22px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--pan);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.mini{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--pan2);font-weight:700;font-size:18px}
+.mini:disabled{opacity:.35}
+input[type=text],input[type=number],select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--pan2);width:100%}
+textarea{min-height:90px}
+label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
+label.f>span{display:block;margin-bottom:4px;font-weight:600;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:700 22px "Chakra Petch",system-ui,sans-serif}
+.note{font-size:14px;color:var(--mut)}
+.msg{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.msg.bad{background:var(--acc2);color:var(--acc);font-weight:600}
+.msg.info{background:var(--sup2);color:var(--sup)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--pan2);border:1px solid var(--line);font-size:14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:6px 14px;border:0;background:var(--pan2)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper input{width:76px;text-align:center}
+.skilltbl td:first-child{min-width:180px}
+.tot{font:700 20px "Chakra Petch",system-ui,sans-serif;min-width:44px;display:inline-block;text-align:right}
+.tot.over{color:var(--acc)}
+details.tr{border-bottom:1px solid var(--line)}
+details.tr summary{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;list-style:none;flex-wrap:wrap}
+details.tr summary::-webkit-details-marker{display:none}
+.tr .nm{font-weight:600;flex:1 1 180px}
+.tr .ef{color:var(--mut);font-size:14px;flex:2 1 260px}
+.tr .body{padding:0 0 12px;font-size:15px;color:var(--mut);max-width:75ch}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none}
+.chk input{width:24px;height:24px;accent-color:var(--acc)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.credit{font-size:13px;color:var(--mut);margin-top:36px;max-width:80ch}
+</style>
+
+<style>
+#side h3{font-size:18px;margin:0 0 8px}
+.meter{margin:0 0 12px}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.meter .top b{font:700 24px "Chakra Petch",system-ui,sans-serif}
+.meter .bar{height:8px;border-radius:9px;background:var(--pan2);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.meter .bar i{display:block;height:100%;background:var(--sup)}
+.meter.over .bar i{background:var(--acc)}
+.meter.over b{color:var(--acc)}
+.cpl{font-size:13px;color:var(--mut);display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:-4px 0 12px}
+.pools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px}
+.pools div{background:var(--pan2);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}
+.pools b{display:block;font:700 22px "Chakra Petch",system-ui,sans-serif;color:var(--ink)}
+.issues{font-size:13px;color:var(--acc);padding-left:18px;margin:4px 0}
+.sidetop{display:flex;justify-content:space-between;align-items:center}
+.togg{display:none}
+@media(max-width:1100px){.togg{display:inline-block}.sidegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sidegrid .meter{margin:0}#side.min .cpl{display:none}}
+</style>
+
+<style>
+.sheet{background:var(--pan);border:2px solid var(--ink);border-radius:14px;padding:22px;margin-top:10px}
+.sheet h2{font-size:38px}
+.sheet .who{color:var(--mut);margin:4px 0 16px}
+.sheet section{margin-top:18px}
+.sheet h4{font:600 15px "Chakra Petch",system-ui,sans-serif;color:var(--acc);margin:0 0 6px;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.apts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.apts div{border:1.5px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px;font-size:12px;color:var(--mut)}
+.apts b{display:block;font:700 26px "Chakra Petch",system-ui,sans-serif;color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.kv div{background:var(--pan2);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--mut)}
+.kv b{display:block;font:700 19px "Chakra Petch",system-ui,sans-serif;color:var(--ink)}
+.sl{columns:2 220px;column-gap:18px;font-size:15px}
+.sl div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:2px 0;break-inside:avoid}
+.sl b{font-variant-numeric:tabular-nums}
+@media print{#nav,#side,.noprint{display:none!important}#app{display:block}.sheet{border:0}}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg>div{background:var(--pan);border-radius:14px;padding:20px;max-width:560px;width:100%}
+</style>
+
+<script>
+{
+const APTS=['COG','INT','REF','SAV','SOM','WIL'];
+const APTN={COG:'Cognition',INT:'Intuition',REF:'Reflexes',SAV:'Savvy',SOM:'Somatics',WIL:'Willpower'};
+const APTMAP={Cognition:'COG',Intuition:'INT',Reflexes:'REF',Savvy:'SAV',Somatics:'SOM',Willpower:'WIL'};
+const REPS=[['@','@-rep','Circle-A List: autonomists, anarchists, Titanians, scum, Extropians'],['c','c-rep','CivicNet: hypercorps, Planetary Consortium, Jovians'],['f','f-rep','Fame: media, celebrities, journalists'],['g','g-rep','Guanxi: triads, cartels, criminals'],['i','i-rep','The Eye: Firewall’s secret network'],['r','r-rep','Research Network Affiliates: scientists, Argonauts'],['x','x-rep','ExploreNet: gatecrashers, exoplanet colonists']];
+const FIELDSK=['Exotic Skill','Hardware','Know','Medicine','Pilot'];
+const STEPS=[['start','Start',''],['background','Background','1'],['career','Career','2'],['interest','Interest','3'],['faction','Faction','4'],['aptitudes','Aptitudes','5'],['skills','Skills','6'],['languages','Languages','7'],['flex','Flex','8'],['rep','Reputation','9'],['custom','Customize','10'],['derived','Derived stats','11'],['morph','Morph & gear','12'],['motives','Motivations','13'],['final','Final touches',''],['sheet','Character sheet','']];
+const KEY='ep2cc.v1';
+const STANDALONE=!!document.getElementById('ep-data');
+const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const APPNAME="Eclipse Phase Character Builder - Core Rules Only - Version 1";
+const README="ECLIPSE PHASE CHARACTER BUILDER - CORE RULES ONLY - VERSION 1 (offline copy)\n==============================================================================\n\nThis folder holds one file, \"Eclipse Phase Character Builder - Core Rules Only - Version 1.html\". It is the\nwhole app: all the rules data is built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen:\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+let D=null,C=null,step=0,lib={chars:{},current:null},downloads=null,ttab='egoPos',mtab='All',dlg=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+function blank(){return{id:uid(),name:'',player:'',campaign:'Firewall',mode:'package',background:'',career:'',interest:'',choice:{},faction:'',factionKnow:'',template:'',apt:{COG:0,INT:0,REF:0,SAV:0,SOM:0,WIL:0},skills:[],skillsSig:'',languages:[],flexBought:0,rep:{},egoTraits:[],specs:[],strain:'',strainTrait:'',freeSleight:'',sleights:[],morph:'',cyber:false,gmMP:6,morphTraits:[],extraGear:[],infoPack:false,muse:'',motives:[{s:'+',t:'',g:''},{s:'+',t:'',g:''},{s:'+',t:'',g:''}],look:'',quirks:'',history:'',updated:Date.now()}}
+
+/* ---------- storage ---------- */
+function fixApt(c){if(!c.template&&APTS.every(k=>c.apt[k]===15))APTS.forEach(k=>c.apt[k]=0)}
+function loadLib(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.chars)lib=v}catch(e){}}
+function saveLib(){C.updated=Date.now();C.at=step;lib.chars[C.id]=C;lib.current=C.id;try{localStorage.setItem(KEY,JSON.stringify(lib))}catch(e){}}
+
+/* ---------- lookups ---------- */
+const pkgList=k=>D[{background:'backgrounds',career:'careers',interest:'interests'}[k]];
+const pkg=k=>pkgList(k).find(p=>p.name===C[k]);
+const morph=()=>D.morphs.find(m=>m.name===C.morph);
+const skillDef=n=>D.skills.find(s=>s.name===n);
+const isKnow=s=>s.name==='Know';
+const traitDef=(cat,n)=>D.traits[cat].find(t=>t.name===n);
+const egoT=n=>C.egoTraits.find(t=>t.name===n);
+const traitLvl=n=>{const t=egoT(n);return t?t.level:0};
+const psiLvl=()=>traitLvl('Psi');
+function needPsi(){return C.background==='Lost'||C.interest==='Async'}
+function aptOf(s){
+  if(isKnow(s))return s.apt||'COG';
+  if(s.name==='Exotic Skill')return s.apt||'REF';
+  return APTMAP[skillDef(s.name)?.apt]||'COG';
+}
+const ALWAYS=['Fray','Perceive'];
+function ensureAlways(){for(const n of ALWAYS)if(!C.skills.some(s=>s.name===n))C.skills.push({id:uid(),name:n,field:null,pts:0})}
+const ranged=s=>Math.floor(total(s)/2);
+function base(s){const a=C.apt[aptOf(s)]||0;return(s.name==='Fray'||s.name==='Perceive')?a*2:a}
+function total(s){return(s.pts||0)+base(s)}
+const label=s=>s.name+(FIELDSK.includes(s.name)?': '+(s.field||'(choose)'):'');
+function cap(s){return(traitLvl('Expert Training')&&C.skills.filter(x=>x!==s&&total(x)>80).length===0)?90:80}
+
+/* ---------- packages -> skills ---------- */
+function pkgSkills(){
+  const out=[];
+  if(C.mode==='package'){
+    for(const k of['background','career','interest']){
+      const p=pkg(k);if(!p)continue;
+      p.skills.forEach((s,i)=>{
+        const ch=C.choice[k+':'+i]||{};
+        let name=s.options?(ch.opt||s.options[0]):s.name;
+        let field=s.options?null:(s.field!=null?s.field:(ch.field||''));
+        if(!FIELDSK.includes(name))field=null;
+        out.push({name,field,pts:s.value,src:k});
+      });
+    }
+  }
+  if(C.mode==='package'&&(C.faction||C.factionKnow))out.push({name:'Know',field:C.factionKnow||C.faction,pts:30,src:'faction'});
+  return out;
+}
+function pools(){
+  const ps=pkgSkills();
+  if(C.mode==='point')return{active:400,know:250};
+  return{active:ps.filter(s=>!isKnow(s)).reduce((a,s)=>a+s.pts,0),know:ps.filter(isKnow).reduce((a,s)=>a+s.pts,0)};
+}
+function buildSkills(){
+  const m=[];
+  for(const s of pkgSkills()){
+    const blankField=FIELDSK.includes(s.name)&&!s.field;
+    const key=s.name+'|'+(s.field||'').toLowerCase();
+    const ex=!blankField&&m.find(x=>x.name+'|'+(x.field||'').toLowerCase()===key);
+    if(ex)ex.pts+=s.pts;else m.push({id:uid(),name:s.name,field:s.field,pts:s.pts});
+  }
+  for(const s of m){if(isKnow(s))s.apt=knowApt(s.field);if(s.name==='Exotic Skill')s.apt=exoticApt(s.field)}
+  C.skills=m;ensureAlways();C.skillsSig=sig();
+}
+const sig=()=>JSON.stringify([C.mode,pkgSkills().map(s=>[s.name,s.field,s.pts])]);
+function knowApt(f){const t=D.knowTypes.find(k=>k.type==='Arts');return t&&f&&t.fields.some(x=>x.toLowerCase()===String(f).toLowerCase())?'INT':'COG'}
+function exoticApt(f){const m=(skillDef('Exotic Skill').fields||'').match(new RegExp(String(f||'#').replace(/[^\w ]/g,'')+'\\s*\\((\\w+)\\)','i'));return m?m[1].toUpperCase():'REF'}
+
+/* ---------- budgets ---------- */
+function skillUse(){
+  const p=pools();
+  const act=C.skills.filter(s=>!isKnow(s)).reduce((a,s)=>a+(s.pts||0),0);
+  const kn=C.skills.filter(isKnow).reduce((a,s)=>a+(s.pts||0),0);
+  const actOver=Math.max(0,act-p.active),actLeft=Math.max(0,p.active-act);
+  const knOver=Math.max(0,kn-p.know-actLeft);
+  const extra=actOver+knOver;
+  const unspent=Math.max(0,actLeft-Math.max(0,kn-p.know))+Math.max(0,p.know-kn);
+  return{p,act,kn,extra,unspent,cp:Math.ceil(extra/5)};
+}
+function freeLangs(){const s=C.apt.COG+C.apt.INT;return 2+(s>=35?1:0)+(s>=45?1:0)}
+function negEgo(){return C.egoTraits.filter(t=>t.neg&&!t.strain).reduce((a,t)=>a+tcost('egoNeg',t),0)}
+function tcost(cat,t){const d=traitDef(cat,t.name);return d?d.cost[Math.min(t.level,d.cost.length)-1]:0}
+function cpBreak(){
+  const aptSum=APTS.reduce((a,k)=>a+C.apt[k],0);
+  const su=skillUse();
+  const repSum=REPS.reduce((a,[k])=>a+(+C.rep[k]||0),0);
+  const pos=C.egoTraits.filter(t=>!t.neg).reduce((a,t)=>a+tcost('egoPos',t),0);
+  const neg=negEgo();
+  const r={
+    'Aptitude points':Math.max(0,aptSum-90),
+    'Extra skill points':su.cp,
+    'Extra languages':Math.max(0,C.languages.filter(Boolean).length-freeLangs()),
+    'Extra Flex':C.flexBought*2,
+    'Extra rep':Math.ceil(Math.max(0,repSum-100)/5),
+    'Positive traits':pos,
+    'Negative traits':-Math.min(6,neg),
+    'Psi sleights':C.sleights.length,
+    'Specializations':C.specs.length
+  };
+  const spent=Object.values(r).reduce((a,b)=>a+b,0);
+  return{r,spent,left:20-spent,aptSum,repSum,neg};
+}
+function mpBreak(){
+  const m=morph();
+  const budget=(+C.gmMP||0)+traitLvl('Resources');
+  const pos=C.morphTraits.filter(t=>!t.neg).reduce((a,t)=>a+tcost('morphPos',t),0);
+  const neg=C.morphTraits.filter(t=>t.neg).reduce((a,t)=>a+tcost('morphNeg',t),0);
+  const gear=C.extraGear.reduce((a,g)=>a+({Min:1,Mod:2,Maj:3}[g.cx]||0),0);
+  const cost=m?Math.max(m.cost,0)+(C.cyber?1:0):0;
+  const spent=cost+pos-Math.min(6,neg)+gear;
+  const left=budget-spent;
+  return{budget,cost,pos,neg,gear,spent,left,flex:Math.min(3,Math.floor(Math.max(0,left)/2))};
+}
+function gearPacks(){
+  const camp=D.gearPacks.find(p=>p.name===(C.campaign==='Gatecrashing'?'Gatecrashing':'Firewall Agent/Criminal'));
+  const prof=D.gearPacks.find(p=>p.name===C.career||p.name.split('/')[0]===C.career);
+  const out=[camp,prof].filter(Boolean);
+  if(C.infoPack)out.push(D.gearPacks.find(p=>p.name.startsWith('Optional Pack')));
+  return out;
+}
+function derived(){
+  const m=morph(),mb=mpBreak(),a=C.apt;
+  let dur=m?m.dur:0;
+  for(const t of C.morphTraits){if(t.name==='Toughness')dur+=5*t.level;if(t.name==='Frailty')dur-=5*t.level}
+  const synth=m&&/Synth|Info/.test(m.type);
+  const wt=m&&m.wt==null&&dur===m.dur?null:Math.floor(dur/5);
+  const dr=Math.ceil(dur*(synth?2:1.5));
+  let luc=a.WIL*2+(egoT('Composure')?5:0)-5*traitLvl('Instability');
+  const p={Insight:0,Moxie:0,Vigor:0,Flex:0};
+  if(m)for(const k in p)p[k]+=m.pools?.[k]||0;
+  const egoFlex=1+C.flexBought;p.Flex+=egoFlex+mb.flex;
+  const sl=C.sleights.concat(C.freeSleight?[C.freeSleight]:[]);
+  if(sl.includes('Charisma'))p.Moxie++;if(sl.includes('Qualia'))p.Insight++;if(sl.includes('Somatic Control'))p.Vigor++;
+  const gearSrc=[];
+  for(const pk of gearPacks())for(const it of pk.items){const mm=it.desc.match(/\+(\d) (Insight|Moxie|Vigor|Flex)/);if(mm){p[mm[2]]+=+mm[1];gearSrc.push(it.name.replace('*',''))}}
+  return{init:Math.floor((a.REF+a.INT)/5),checks:Object.fromEntries(APTS.map(k=>[k,a[k]*3])),luc,tt:Math.floor(luc/5),ir:luc*2,infection:psiLvl()*10,dur,wt:m?(m.wt==null&&dur===m.dur?'—':Math.floor(dur/5)):'',dr:m?(m.dr&&dur===m.dur?m.dr:dr):'',pools:p,egoFlex,mpFlex:mb.flex,gearSrc};
+}
+
+/* ---------- validation per step ---------- */
+function issues(){
+  const I={};const add=(k,t)=>(I[k]=I[k]||[]).push(t);
+  if(C.mode==='package'){
+    for(const k of['background','career','interest']){
+      if(!C[k]){add(k,'Pick a '+k+'.');continue}
+      pkg(k).skills.forEach((s,i)=>{if(!s.options&&s.field===null&&FIELDSK.includes(s.name)&&!(C.choice[k+':'+i]||{}).field)add(k,`Choose a field for ${s.name} ${s.value}.`)});
+    }
+  }
+  if(!C.faction&&!C.factionKnow)add('faction','Pick a faction, or name a Know skill if you go factionless.');
+  if(!C.template)add('aptitudes','Pick an aptitude template.');
+  if(C.template)APTS.forEach(k=>{if(C.apt[k]<5||C.apt[k]>30)add('aptitudes',`${k} must be between 5 and 30.`)});
+  const cb=cpBreak();if(C.template&&cb.aptSum<90)add('aptitudes',`${90-cb.aptSum} aptitude points are unassigned.`);
+  const su=skillUse();
+  if(!C.skills.length)add('skills','Your skill list is empty.');
+  if(su.unspent)add('skills',`${su.unspent} skill points not assigned yet.`);
+  let over90=0;
+  C.skills.forEach(s=>{const t=total(s);if(t>80)over90++;if(t>(traitLvl('Expert Training')?90:80))add('skills',`${label(s)} is ${t}; the maximum is ${traitLvl('Expert Training')?90:80}.`);if(FIELDSK.includes(s.name)&&!s.field)add('skills',`${s.name} needs a field.`);if(s.name==='Psi'&&!psiLvl())add('skills','Psi skill needs the Psi trait (Step 10).')});
+  if(traitLvl('Expert Training')&&over90>1)add('skills','Expert Training lets only one skill go above 80.');
+  if(sig()!==C.skillsSig&&C.skills.length)add('skills','Your packages changed since this list was built.');
+  if(C.languages.filter(Boolean).length<2)add('languages','Choose at least 2 languages.');
+  if(cb.repSum<100)add('rep',`${100-cb.repSum} rep points not assigned yet.`);
+  REPS.forEach(([k,n])=>{if((+C.rep[k]||0)>80)add('rep',`${n} can't start above 80.`)});
+  if(cb.left<0)add('custom',`You've spent ${-cb.left} CP more than you have.`);
+  if(cb.neg>6)add('custom',`Only 6 CP of negative traits count. You have ${cb.neg}.`);
+  if(needPsi()&&!psiLvl())add('custom',`${C.background==='Lost'?'Lost background':'Async interest'} requires the Psi trait.`);
+  if(psiLvl()){if(!C.strain)add('custom','Choose your Watts-MacLeod sub-strain.');else{if(!C.strainTrait)add('custom','Choose the negative trait your sub-strain gives.');if(!C.freeSleight)add('custom','Choose your free sleight.')}}
+  if(C.sleights.length>10)add('custom','You can buy at most 10 sleights.');
+  if(psiLvl()<2&&C.sleights.some(n=>D.sleights.gamma.some(g=>g.name===n)))add('custom','Psi-gamma sleights need Psi Level 2.');
+  if(!psiLvl()&&C.sleights.length)add('custom','Sleights need the Psi trait.');
+  const mb=mpBreak();
+  if(!C.morph)add('morph','Pick a starting morph.');
+  if(mb.left<0)add('morph',`You've spent ${-mb.left} MP more than you have.`);
+  if(mb.neg>6)add('morph','Only 6 MP of negative morph traits count.');
+  if(C.motives.filter(m=>m.t.trim()).length<3)add('motives','Pick 3 motivations.');
+  if(!C.name.trim())add('final','Give your character a name.');
+  return I;
+}
+
+/* ---------- rendering helpers ---------- */
+const H=(t,k,l)=>`<div class="head"><div><div class="kick">${k}</div><h2>${t}</h2></div>${l||''}</div>`;
+const lede=t=>`<p class="lede">${t}</p>`;
+function msgs(k){const I=issues()[k]||[];return I.map(t=>`<div class="msg bad">${esc(t)}</div>`).join('')}
+function stepper(act,id,val,min,max,stepv=5){return`<span class="stepper"><button class="mini" data-act="${act}" data-id="${id}" data-d="-${stepv}" ${val-stepv<min?'disabled':''} aria-label="Lower">−</button><input type="number" inputmode="numeric" data-num="${act}" data-id="${id}" value="${val}" min="${min}" max="${max}" aria-label="Value"><button class="mini" data-act="${act}" data-id="${id}" data-d="${stepv}" ${val+stepv>max?'disabled':''} aria-label="Raise">+</button></span>`}
+function foot(){const p=STEPS[step-1],n=STEPS[step+1];return`<div class="foot noprint">${p?`<button class="btn ghost" data-act="go" data-i="${step-1}">← ${p[1]}</button>`:'<span></span>'}${n?`<button class="btn pri" data-act="go" data-i="${step+1}">${n[1]} →</button>`:''}</div>`}
+const dl=(id,arr)=>`<datalist id="${id}">${arr.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+function rollBtn(k){return`<button class="btn ghost" data-act="roll" data-k="${k}">Roll 1d10</button>`}
+
+/* ---------- steps ---------- */
+const V={};
+V.start=()=>{
+  const list=Object.values(lib.chars).sort((a,b)=>b.updated-a.updated);
+  return H('Build a transhuman','Eclipse Phase Second Edition')+lede('This walks you through the book’s 13 steps one screen at a time. It keeps the math for you: your 20 Customization Points, your Morph Points and the skill cap of 80. Your character saves on this device as you go.')+
+  `<div class="panel"><h3>This character</h3><div class="grid2">
+  <label class="f"><span>Character name</span><input type="text" id="f-name" data-bind="name" value="${esc(C.name)}" placeholder="You can decide later"></label>
+  <label class="f"><span>Player</span><input type="text" id="f-player" data-bind="player" value="${esc(C.player)}"></label></div>
+  <p class="note" style="margin:0 0 6px">Campaign type sets your first gear pack</p>
+  <div class="seg" role="group">${['Firewall','Criminal','Gatecrashing'].map(c=>`<button data-act="set" data-k="campaign" data-v="${c}" class="${C.campaign===c?'on':''}">${c}</button>`).join('')}</div>
+  <p class="note" style="margin:16px 0 6px">How to buy skills</p>
+  <div class="seg" role="group"><button data-act="set" data-k="mode" data-v="package" class="${C.mode==='package'?'on':''}">Packages (book default)</button><button data-act="set" data-k="mode" data-v="point" class="${C.mode==='point'?'on':''}">Point buy</button></div>
+  <p class="note">${C.mode==='point'?'Point buy skips Steps 1 to 3. You get 400 points for active skills and 250 for Know skills.':'Steps 1 to 3 each hand you a package of skills. You can move points around in Step 6.'}</p></div>
+  <div class="panel"><h3>Saved on this tablet</h3>${list.length?`<table class="stack"><thead><tr><th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${esc([c.background,c.career,c.morph].filter(Boolean).join(' · '))}</span>${c.id===C.id?' <span class="pill">open</span>':''}</td><td class="note">${new Date(c.updated).toLocaleString()}</td><td class="row" style="justify-content:flex-end">${c.id!==C.id?`<button class="btn ghost" data-act="open" data-id="${c.id}">Open</button>`:''}<button class="btn ghost" data-act="dupe" data-id="${c.id}">Copy</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>'}
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="new">New character</button><button class="btn ghost" data-act="import">Import character code</button></div></div>
+  <div class="panel"><h3>Offline copy</h3><p class="note" style="margin-top:-4px">Download this app as a zip file to keep or share. It holds one web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. <b>The downloaded file won’t run on iPads.</b></p><div class="row"><button class="btn" data-act="dlzip" id="dlzip">Download the offline zip</button><span class="note" id="dlzip-msg"></span></div></div>`+foot();
+};
+function pkgStep(k,num,blurb){
+  if(C.mode==='point')return H(k[0].toUpperCase()+k.slice(1),'Step '+num)+`<div class="msg info">You chose point buy, so there’s no ${k} package. Skip ahead to Step 4.</div>`+foot();
+  const list=pkgList(k),p=pkg(k);
+  let det='';
+  if(p){
+    det=`<div class="panel"><h3>${esc(p.name)}</h3><p class="note" style="margin-top:-4px">${esc(p.desc)}</p><table><thead><tr><th>Skill</th><th>Your choice</th><th class="num">Points</th></tr></thead><tbody>${p.skills.map((s,i)=>{
+      const ck=k+':'+i,ch=C.choice[ck]||{};let ctrl='';
+      if(s.options)ctrl=`<div class="seg">${s.options.map(o=>`<button data-act="opt" data-ck="${ck}" data-v="${esc(o)}" class="${(ch.opt||s.options[0])===o?'on':''}">${esc(o)}</button>`).join('')}</div>`;
+      else if(s.field===null&&FIELDSK.includes(s.name)){const sug=(s.suggest||[]).concat(s.name==='Know'?D.knowTypes.flatMap(t=>t.fields):(skillDef(s.name)?.fields||'').split(',').map(x=>x.replace(/\(.*?\)/g,'').trim()));ctrl=`<input type="text" id="ch-${ck.replace(':','-')}" list="dl-${ck.replace(':','-')}" data-choice="${ck}" value="${esc(ch.field||'')}" placeholder="${esc(s.suggest?'e.g. '+s.suggest.join(', '):'Choose a field')}">${dl('dl-'+ck.replace(':','-'),[...new Set(sug.filter(Boolean))])}`}
+      else ctrl='<span class="note">Fixed</span>';
+      return`<tr><td><b>${esc(s.options?s.options.join(' or '):s.name+(s.field?': '+s.field:''))}</b></td><td>${ctrl}</td><td class="num big">${s.value}</td></tr>`}).join('')}</tbody></table>${msgs(k)}</div>`;
+  }
+  return H(k[0].toUpperCase()+k.slice(1),'Step '+num,rollBtn(k))+lede(blurb)+(C.lastRoll&&C.lastRoll.k===k?`<div class="msg info">Rolled ${esc(C.lastRoll.r)}: ${esc(C[k])}</div>`:'')+
+  `<div class="cards">${list.map(x=>`<button class="card ${C[k]===x.name?'on':''}" data-act="pick" data-k="${k}" data-v="${esc(x.name)}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="tag">${x.skills.slice(0,4).map(s=>esc((s.options?s.options.join('/'):s.name)+' '+s.value)).join(' · ')}</span></button>`).join('')}</div>`+det+foot();
+}
+V.background=()=>pkgStep('background',1,'Where did your character come from? Each background gives a package of skills. Don’t agonize over it, because you can move skill points around in Step 6.');
+V.career=()=>pkgStep('career',2,'What is your main expertise? Your career also sets your second gear pack in Step 12.');
+V.interest=()=>pkgStep('interest',3,'What else do you do: a second career, a hobby or a specialty? This is your last skill package.');
+V.faction=()=>H('Faction','Step 4')+lede('Your faction gives you Know: [Faction] 30 and your first motivation, +[Faction] Interests. You can also go factionless: name any Know skill at 30 and pick your own motivations.')+
+  `<div class="cards">${D.factions.map(f=>`<button class="card ${C.faction===f.name?'on':''}" data-act="faction" data-v="${esc(f.name)}"><b>${esc(f.name)}</b><small>${esc(f.desc)}</small></button>`).join('')}<button class="card ${!C.faction&&C.factionKnow?'on':''}" data-act="faction" data-v=""><b>No faction</b><small>Not everyone picks sides.</small></button></div>
+  <div class="panel"><label class="f"><span>Your Know skill at 30</span><input type="text" id="f-fk" data-bind="factionKnow" value="${esc(C.factionKnow)}" placeholder="${esc(C.faction?C.faction+'s':'Any Know field')}"></label><p class="note">${C.mode==='point'?'With point buy you skip this Know skill and buy your own in Step 6. Your faction still gives your first motivation.':'The book writes this as Know: [Faction], for example Know: Anarchists. Rename it if you like.'}</p>${msgs('faction')}</div>`+foot();
+V.aptitudes=()=>{
+  const cb=cpBreak();
+  return H('Aptitudes','Step 5')+lede('Pick a template, then shift points between aptitudes as you like. Each one must stay between 5 and 30. Points above the template’s total of 90 cost 1 CP each.')+
+  `<div class="cards">${D.templates.map(t=>`<button class="card ${C.template===t.name?'on':''}" data-act="template" data-v="${esc(t.name)}"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small><span class="tag">${APTS.map(k=>k+' '+t.apt[k]).join(' · ')}</span></button>`).join('')}</div>
+  <div class="panel"><h3>Your aptitudes</h3><table><tbody>${APTS.map(k=>`<tr><td><b>${k}</b> <span class="note">${APTN[k]}</span></td><td class="num">${stepper('apt',k,C.apt[k],5,30)}</td><td class="note num">Check ${C.apt[k]*3}</td></tr>`).join('')}</tbody></table>
+  <p>Total <b>${cb.aptSum}</b> of 90${cb.aptSum>90?` · <b style="color:var(--acc)">${cb.aptSum-90} CP</b>`:''}</p>${msgs('aptitudes')}</div>`+foot();
+};
+V.skills=()=>{
+  if(!C.skills.length||(!C.skillsSig&&pkgSkills().length))buildSkills();
+  ensureAlways();
+  const su=skillUse(),stale=sig()!==C.skillsSig;
+  const rows=C.skills.map(s=>{
+    const t=total(s),def=skillDef(s.name),mx=cap(s);
+    const fieldIn=FIELDSK.includes(s.name)?`<input type="text" id="sf-${s.id}" data-sfield="${s.id}" list="dl-sk-${esc(s.name.replace(/\W/g,''))}" value="${esc(s.field||'')}" placeholder="Field" style="margin-top:4px">`:'';
+    const aptSel=(isKnow(s)||s.name==='Exotic Skill')?`<select data-sapt="${s.id}" aria-label="Linked aptitude" style="width:auto">${(isKnow(s)?['COG','INT']:APTS).map(a=>`<option ${aptOf(s)===a?'selected':''}>${a}</option>`).join('')}</select>`:`<span class="pill">${aptOf(s)}${s.name==='Fray'||s.name==='Perceive'?' ×2':''}</span>`;
+    return`<tr><td><b>${esc(s.name)}</b>${fieldIn}</td><td>${aptSel} <span class="note">+${base(s)}</span></td><td class="num">${stepper('pts',s.id,s.pts||0,0,Math.max(0,mx-base(s)),5)}</td><td class="num"><span class="tot ${t>mx?'over':''}">${t}</span>${s.name==='Fray'?`<br><span class="note">${ranged(s)} vs ranged</span>`:''}</td><td>${ALWAYS.includes(s.name)?'':`<button class="mini" data-act="rmskill" data-id="${s.id}" aria-label="Remove ${esc(label(s))}">×</button>`}</td></tr>`;
+  }).join('');
+  return H('Skills','Step 6')+lede('Your packages are added together here. Move points freely between skills, but points that came from Know skills can only go to other Know skills. Each total is your points plus the linked aptitude (Fray and Perceive get aptitude × 2). Everyone has Fray and Perceive, even with no points in them. Fray is halved against ranged attacks. No total can go over 80. If you go past your package points, the extra is bought with CP: 5 points per CP.')+
+  (stale&&C.skills.length?`<div class="msg info">Your packages or faction changed. <button class="btn" data-act="rebuild">Rebuild from packages</button> <span class="note">This replaces your edits on this screen.</span></div>`:'')+
+  `<div class="row" style="margin-bottom:10px"><span class="pill">Active points <b>${su.act}</b> / ${su.p.active}</span><span class="pill">Know points <b>${su.kn}</b> / ${su.p.know}</span>${su.unspent?`<span class="pill" style="color:var(--warn)">${su.unspent} unassigned</span>`:''}${su.extra?`<span class="pill" style="color:var(--acc)">+${su.extra} extra = ${su.cp} CP</span>`:''}</div>
+  <div class="panel scroll"><table class="skilltbl"><thead><tr><th>Skill</th><th>Aptitude</th><th class="num">Points</th><th class="num">Total</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+  ${D.skills.filter(s=>s.field).map(s=>dl('dl-sk-'+s.name.replace(/\W/g,''),s.name==='Know'?D.knowTypes.flatMap(t=>t.fields):(s.fields||'').split(',').map(x=>x.replace(/\(.*?\)/g,'').trim()))).join('')}
+  <div class="row" style="margin-top:14px"><select id="addsk" aria-label="Skill to add" style="width:auto">${D.skills.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><button class="btn" data-act="addskill">Add skill</button>${C.mode==='package'?'<button class="btn ghost" data-act="rebuild">Rebuild from packages</button>':''}</div>${msgs('skills')}</div>
+  <details class="panel"><summary><b>What do the skills do?</b></summary>${D.skills.map(s=>`<p><b>${esc(s.name)}</b> (${esc(s.apt)}): ${esc(s.desc||'Specialized knowledge in an art, hobby, science or trade. Arts use INT, the rest use COG.')}${s.specs?`<br><span class="note">Specializations: ${esc(s.specs)}</span>`:''}</p>`).join('')}</details>`+foot();
+};
+V.languages=()=>{
+  const f=freeLangs(),n=Math.max(f,C.languages.length);
+  return H('Languages','Step 7')+lede(`You start with 2 languages. A COG + INT of 35 or more gives you a third, and 45 or more a fourth. Yours is ${C.apt.COG+C.apt.INT}, so you get <b>${f}</b> free. More cost 1 CP each.`)+
+  `<div class="panel">${Array.from({length:n},(_,i)=>`<div class="row" style="margin-bottom:8px"><input type="text" id="lang-${i}" list="dl-lang" data-lang="${i}" value="${esc(C.languages[i]||'')}" placeholder="${i<f?'Free language':'Extra language (1 CP)'}" style="flex:1"><span class="note" style="width:60px">${i<f?'Free':'1 CP'}</span>${i>=f?`<button class="mini" data-act="rmlang" data-i="${i}" aria-label="Remove">×</button>`:''}</div>`).join('')}${dl('dl-lang',D.languages)}
+  <button class="btn ghost" data-act="addlang">Add a language</button>${msgs('languages')}</div>`+foot();
+};
+V.flex=()=>H('Flex','Step 8')+lede('Every ego starts with 1 permanent Flex point. You can buy more at 2 CP each, up to 3 ego Flex in total. Your morph may add more Flex on top of that.')+
+  `<div class="panel"><div class="row"><span class="big">Ego Flex: ${1+C.flexBought}</span>${stepper('flex','f',C.flexBought,0,2,1)}<span class="note">extra bought (${C.flexBought*2} CP)</span></div></div>`+foot();
+V.rep=()=>{
+  const cb=cpBreak();
+  return H('Reputation','Step 9')+lede('Split 100 points across rep networks. The book suggests 60/40 in two networks or 50/25/25 in three, ideally ones that fit your faction. No score can start above 80. Extra rep costs 1 CP per 5 points.')+
+  `<div class="panel"><table class="stack"><thead><tr><th>Network</th><th>Who uses it</th><th class="num">Score</th></tr></thead><tbody>${REPS.map(([k,n,d])=>`<tr><td><b>${n}</b></td><td class="note">${d}</td><td class="num">${stepper('rep',k,+C.rep[k]||0,0,80)}</td></tr>`).join('')}</tbody></table>
+  <p>Assigned <b>${cb.repSum}</b> of 100${cb.repSum>100?` · <b style="color:var(--acc)">${cb.r['Extra rep']} CP</b>`:''}</p>${msgs('rep')}</div>`+foot();
+};
+function traitRows(cat,list){
+  const neg=cat.endsWith('Neg'),ego=cat.startsWith('ego'),arr=ego?C.egoTraits:C.morphTraits;
+  return list.map(d=>{
+    const mine=arr.filter(t=>t.name===d.name&&!!t.neg===neg&&!t.strain);
+    const on=mine.length>0,t=mine[0];
+    const multi=/multiple times|taken multiple/i.test(D.traitText[d.name]||'')||d.name==='Mental Disorder';
+    const lvl=on&&d.cost.length>1?`<select data-tlvl="${cat}|${esc(d.name)}" aria-label="Level" style="width:auto">${d.cost.map((c,i)=>`<option value="${i+1}" ${t.level===i+1?'selected':''}>Level ${i+1} · ${c}</option>`).join('')}</select>`:'';
+    const unit=ego?'CP':'MP';
+    return`<details class="tr"><summary><label class="chk" onclick="event.stopPropagation()"><input type="checkbox" data-trait="${cat}|${esc(d.name)}" ${on?'checked':''} aria-label="${esc(d.name)}"></label><span class="nm">${esc(d.name)} <span class="note">${neg?'+':''}${d.cost.join('/')} ${unit}</span></span><span class="ef">${esc(d.effect)}</span>${lvl}</summary><div class="body">${esc(D.traitText[d.name]||'')}${on?mine.map((m,i)=>`<label class="f" style="margin-top:8px"><span>Details${mine.length>1?' '+(i+1):''}</span><input type="text" id="td-${cat}-${esc(d.name.replace(/\W/g,''))}-${i}" data-tnote="${cat}|${esc(d.name)}|${i}" value="${esc(m.note||'')}" placeholder="${d.name==='Mental Disorder'?'Which disorder?':'Who, what or which one'}" ${d.name==='Mental Disorder'?'list="dl-dis"':''}></label>`).join('')+(multi?`<button class="btn ghost" data-act="tagain" data-k="${cat}|${esc(d.name)}">Take it again</button>`:''):''}</div></details>`}).join('');
+}
+V.custom=()=>{
+  const cb=cpBreak(),pl=psiLvl();
+  const strain=D.strains.find(s=>s.name===C.strain);
+  const disOpts=strain?(strain.negative.match(/\(([^)]*)\)/)?.[1]||'').split(/,\s*(?:or\s+)?|\s+or\s+/).map(x=>'Mental Disorder: '+x.trim()).concat(strain.negative.startsWith('Addiction')?['Addiction']:[]):[];
+  const sleightList=k=>D.sleights[k].map(s=>`<label class="row" style="padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap"><span class="chk"><input type="checkbox" data-sleight="${esc(s.name)}" ${C.sleights.includes(s.name)?'checked':''} ${C.freeSleight===s.name?'disabled':''}></span><span><b>${esc(s.name)}</b>${C.freeSleight===s.name?' <span class="pill">free</span>':''}<br><span class="note">${esc(s.desc)}</span></span></label>`).join('');
+  return H('Customization','Step 10')+lede('You have 20 CP. Raise aptitudes (Step 5), skills (Step 6), languages, Flex and rep there; spend the rest here on traits, specializations and psi. Negative traits give CP back, up to 6. You can also ask your GM about saving some CP for later.')+
+  `<div class="row"><span class="pill">CP left <b>${cb.left}</b></span></div>${msgs('custom')}
+  <div class="panel"><h3>Ego traits</h3><div class="seg" style="margin-bottom:8px"><button data-act="ttab" data-v="egoPos" class="${ttab!=='egoNeg'?'on':''}">Positive</button><button data-act="ttab" data-v="egoNeg" class="${ttab==='egoNeg'?'on':''}">Negative (${Math.min(6,cb.neg)}/6 CP back)</button></div><p class="note">Tap a trait to read the full text. Tick it to take it.</p>${traitRows(ttab.startsWith('ego')?ttab:'egoPos',D.traits[ttab.startsWith('ego')?ttab:'egoPos'])}${dl('dl-dis',D.disorders)}</div>
+  <div class="panel"><h3>Specializations</h3><p class="note">1 CP each. +10 when the specialization applies, and that bonus can go past 80.</p>${C.specs.map((sp,i)=>{const s=C.skills.find(x=>x.id===sp.skill);const def=s&&skillDef(s.name);return`<div class="row" style="margin-bottom:8px"><select data-spsk="${i}" aria-label="Skill" style="flex:1 1 180px">${C.skills.map(x=>`<option value="${x.id}" ${x.id===sp.skill?'selected':''}>${esc(label(x))}</option>`).join('')}</select><input type="text" id="sp-${i}" data-spname="${i}" list="dl-sp-${i}" value="${esc(sp.name)}" placeholder="Specialization" style="flex:1 1 180px">${dl('dl-sp-'+i,(def?.specs||'').split(',').map(x=>x.trim()))}<button class="mini" data-act="rmspec" data-i="${i}" aria-label="Remove">×</button></div>`}).join('')}<button class="btn ghost" data-act="addspec" ${C.skills.length?'':'disabled'}>Add a specialization</button></div>
+  <div class="panel"><h3>Psi</h3>${!pl?`<p class="note">Take the Psi trait above to become an async. ${needPsi()?'<b style="color:var(--acc)">Your '+(C.background==='Lost'?'Lost background':'Async interest')+' requires it.</b>':''}</p>`:
+   `<p class="note">Psi Level ${pl}: ${pl>1?'psi-chi and psi-gamma':'psi-chi only'}. Infection Rating ${pl*10}. Sleights cost 1 CP each, up to 10, plus one free from your sub-strain.</p>
+   <label class="f"><span>Watts-MacLeod sub-strain</span><select data-bind2="strain" id="f-strain"><option value="">Choose…</option>${D.strains.map(s=>`<option ${C.strain===s.name?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+   ${strain?`<p class="note">${esc(strain.desc)}</p><div class="grid2"><label class="f"><span>Required negative trait (no CP)</span><select data-bind2="strainTrait" id="f-strt"><option value="">Choose…</option>${disOpts.map(o=>`<option ${C.strainTrait===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label><label class="f"><span>Free sleight</span><select data-bind2="freeSleight" id="f-fs"><option value="">Choose…</option>${strain.freeSleights.map(o=>`<option ${C.freeSleight===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label></div>`:''}
+   <h3 style="margin-top:12px">Psi-chi sleights</h3>${sleightList('chi')}${pl>1?`<h3 style="margin-top:16px">Psi-gamma sleights</h3>${sleightList('gamma')}`:''}`}</div>`+foot();
+};
+V.derived=()=>{
+  const d=derived();
+  return H('Derived stats','Step 11')+lede('These are worked out from what you’ve chosen, so there’s nothing to do here.')+
+  `<div class="panel"><div class="kv">${[['Initiative',d.init,'(REF + INT) ÷ 5'],['Lucidity',d.luc,'WIL × 2'],['Trauma Threshold',d.tt,'LUC ÷ 5'],['Insanity Rating',d.ir,'LUC × 2'],...(psiLvl()?[['Infection Rating',d.infection,'Psi level × 10']]:[])].map(([k,v,f])=>`<div>${k}<b>${v}</b>${f}</div>`).join('')}</div>
+  <h3 style="margin-top:18px">Aptitude checks (aptitude × 3)</h3><div class="apts">${APTS.map(k=>`<div>${k}<b>${d.checks[k]}</b></div>`).join('')}</div>
+  <p class="note">Durability, Wound Threshold, Death Rating and pools come from your morph in the next step.</p></div>`+foot();
+};
+V.morph=()=>{
+  const mb=mpBreak(),m=morph(),types=['All',...new Set(D.morphs.map(x=>x.type))];
+  const list=D.morphs.filter(x=>mtab==='All'||x.type===mtab);
+  const synth=m&&/Synth/.test(m.type),info=m&&/Info/.test(m.type);
+  const canCyber=m&&/Biomorph|Uplift/.test(m.type)&&!/Cyberbrain/.test(m.Ware||'');
+  return H('Morph & gear','Step 12')+lede(`Choose a body. Your GM sets your Morph Points (default 6), and the Resources trait adds its level. Morph traits and extra gear also cost MP: Minor 1, Moderate 2, Major 3. Every 2 MP left over becomes 1 Flex, up to 3, until you next resleeve.`)+
+  `<div class="row" style="margin-bottom:12px"><label class="row note">GM's MP ${stepper('gmmp','g',+C.gmMP||0,0,20,1)}</label>${traitLvl('Resources')?`<span class="pill">+${traitLvl('Resources')} from Resources</span>`:''}<span class="pill">MP left <b>${mb.left}</b> of ${mb.budget}</span></div>
+  <div class="seg scroll" style="margin-bottom:10px;max-width:100%">${types.map(t=>`<button data-act="mtab" data-v="${esc(t)}" class="${mtab===t?'on':''}">${esc(t)}</button>`).join('')}</div>
+  <div class="cards">${list.map(x=>`<button class="card ${C.morph===x.name?'on':''}" data-act="morph" data-v="${esc(x.name)}"><b>${esc(x.name)}</b><span class="tag">${x.cost} MP · ${esc(x.type)}</span><small>DUR ${x.dur} · Insight ${x.pools.Insight} Moxie ${x.pools.Moxie} Vigor ${x.pools.Vigor} Flex ${x.pools.Flex}</small></button>`).join('')}</div>
+  ${m?`<div class="panel"><h3>${esc(m.name)}</h3><p class="note" style="margin-top:-4px">${esc(m.desc)}</p>
+  <div class="kv"><div>Cost<b>${m.cost} MP</b></div><div>Durability<b>${m.dur}</b></div><div>Wound Thr.<b>${m.wt??'—'}</b></div><div>Death Rating<b>${m.dr}</b></div><div>Availability<b>${m.avail}</b></div></div>
+  ${['Movement Rate','Ware','Morph Traits','Notes','Common Extras','Common Shape Adjustments'].filter(k=>m[k]).map(k=>`<p style="margin:8px 0"><b>${k}:</b> ${esc(m[k])}</p>`).join('')}
+  ${canCyber?`<label class="row"><span class="chk"><input type="checkbox" id="f-cyber" data-check="cyber" ${C.cyber?'checked':''}></span>Add a cyberbrain, access jacks, mnemonics and puppet sock (+1 MP)</label>`:''}</div>`:''}
+  ${msgs('morph')}
+  <div class="panel"><h3>Morph traits</h3><div class="seg" style="margin-bottom:8px"><button data-act="ttab" data-v="morphPos" class="${ttab!=='morphNeg'?'on':''}">Positive</button><button data-act="ttab" data-v="morphNeg" class="${ttab==='morphNeg'?'on':''}">Negative (${Math.min(6,mb.neg)}/6 MP back)</button></div>${traitRows(ttab.startsWith('morph')?ttab:'morphPos',D.traits[ttab.startsWith('morph')?ttab:'morphPos'])}</div>
+  <div class="panel"><h3>Extra gear bought with MP</h3>${C.extraGear.map((g,i)=>`<div class="row" style="margin-bottom:8px"><input type="text" id="eg-${i}" data-gname="${i}" value="${esc(g.name)}" placeholder="Item from the Gear chapter" style="flex:1 1 220px"><div class="seg">${[['Min','Minor 1'],['Mod','Moderate 2'],['Maj','Major 3']].map(([k,l])=>`<button data-act="gcx" data-i="${i}" data-v="${k}" class="${g.cx===k?'on':''}">${l}</button>`).join('')}</div><button class="mini" data-act="rmgear" data-i="${i}" aria-label="Remove">×</button></div>`).join('')}<button class="btn ghost" data-act="addgear">Add gear</button></div>
+  <div class="panel"><h3>Gear packs</h3><p class="note">You get two packs: one for your campaign (${esc(C.campaign)}) and one for your career${C.career?' ('+esc(C.career)+')':''}. You can swap any item for other gear of the same GP value. Everyone also gets a free muse.</p>
+  ${info?`<label class="row"><span class="chk"><input type="checkbox" id="f-info" data-check="infoPack" ${C.infoPack?'checked':''}></span>Also use the optional infomorph pack</label>`:''}
+  ${gearPacks().map(p=>`<h3 style="font-size:18px;margin-top:12px">${esc(p.name)}</h3><table class="stack"><thead><tr><th>Item</th><th>Comp/GP</th><th>What it does</th></tr></thead><tbody>${p.items.map(it=>`<tr><td><b>${esc(it.name.replace('*',''))}</b>${it.name.includes('*')&&synth?' <span class="pill">swap for synth alternative</span>':''}</td><td>${esc(it.gp)}</td><td class="note">${esc(it.desc)}</td></tr>`).join('')}</tbody></table>${synth&&p.synthAlt.length?`<p class="note"><b>Synthmorph alternatives:</b> ${p.synthAlt.map(a=>esc(a.name+' ('+a.gp+'): '+a.desc)).join(' · ')}</p>`:''}`).join('')}
+  <label class="f" style="margin-top:12px"><span>Muse name</span><input type="text" id="f-muse" data-bind="muse" value="${esc(C.muse)}"></label></div>`+foot();
+};
+V.motives=()=>H('Motivations','Step 13')+lede('Choose 3 motivations, marked + if you support the cause or − if you oppose it. The first usually comes from your faction. They earn you Rez Points and help you cope with stress.')+
+  `<div class="panel">${C.motives.map((m,i)=>`<div class="grid2" style="margin-bottom:6px;align-items:end"><div class="row" style="flex-wrap:nowrap"><div class="seg">${['+','−'].map(s=>`<button data-act="msign" data-i="${i}" data-v="${s}" class="${m.s===s?'on':''}" aria-label="${s==='+'?'Supports':'Opposes'}">${s}</button>`).join('')}</div><input type="text" id="mt-${i}" list="dl-mot" data-mot="${i}|t" value="${esc(m.t)}" placeholder="${i===0&&C.faction?esc(C.faction)+' Interests':'Motivation'}"></div><input type="text" id="mg-${i}" data-mot="${i}|g" value="${esc(m.g)}" placeholder="Optional short-term goal"></div>`).join('')}
+  ${dl('dl-mot',(C.faction?[C.faction+' Interests']:[]).concat(D.motivations))}${C.faction&&!C.motives[0].t?`<button class="btn ghost" data-act="facmot">Use +${esc(C.faction)} Interests</button>`:''}${msgs('motives')}</div>`+foot();
+V.final=()=>H('Final touches','Almost done')+lede('Look back over your background, career, skills and traits: they tell a story. What happened to your first body? Did you survive the Fall? Pick a few quirks so the other players have something to latch onto. You can leave blanks.')+
+  `<div class="panel"><label class="f"><span>Character name</span><input type="text" id="f-name2" data-bind="name" value="${esc(C.name)}"></label>
+  <label class="f"><span>Look and morph details</span><textarea id="f-look" data-bind="look">${esc(C.look)}</textarea></label>
+  <label class="f"><span>Quirks, mannerisms, catchphrases</span><textarea id="f-quirks" data-bind="quirks">${esc(C.quirks)}</textarea></label>
+  <label class="f"><span>History</span><textarea id="f-hist" data-bind="history" style="min-height:140px">${esc(C.history)}</textarea></label>${msgs('final')}</div>`+foot();
+V.sheet=()=>{
+  const d=derived(),m=morph(),I=issues(),all=Object.entries(I);
+  const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
+  const specs=s=>C.specs.filter(p=>p.skill===s.id&&p.name).map(p=>p.name);
+  const egoTr=C.egoTraits.map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':'')).concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
+  return H('Character sheet','Done',`<div class="row noprint">${STANDALONE?'<button class="btn pri" data-act="print">Print sheet</button>':''}<button class="btn ${STANDALONE?'':'pri'}" data-act="dlsheet" ${downloads||STANDALONE?'':'hidden'}>Download sheet</button>${STANDALONE?'<button class="btn ghost" data-act="dlcode">Save character file</button>':''}<button class="btn" data-act="copycode">Copy character code</button><button class="btn ghost" data-act="copytext">Copy as text</button></div>`)+
+  (all.length?`<div class="panel noprint"><b>Still to sort out</b><ul class="issues">${all.map(([k,a])=>a.map(t=>`<li><a href="#" data-act="go" data-i="${STEPS.findIndex(s=>s[0]===k)}" style="color:inherit">${esc(t)}</a></li>`).join('')).join('')}</ul></div>`:'<div class="msg info noprint">Everything checks out against the creation rules.</div>')+
+  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,C.background,C.career,C.interest,C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}</div>
+  <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
+  <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
+  <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
+  ${m?`<p style="margin:4px 0;font-size:15px"><b>Movement:</b> ${esc(m['Movement Rate']||'—')}<br><b>Ware:</b> ${esc(m.Ware||'—')}<br><b>Morph traits:</b> ${esc([m['Morph Traits'],...C.morphTraits.map(t=>t.name+(t.level>1?' '+t.level:'')+(t.note?' ('+t.note+')':''))].filter(Boolean).join(', ')||'—')}${m.Notes?'<br><b>Notes:</b> '+esc(m.Notes):''}</p>`:''}</section>
+  <section><h4>Skills</h4><div class="sl">${sk.map(s=>`<div><span>${esc(label(s))}${specs(s).length?' <span class="note">('+esc(specs(s).join(', '))+')</span>':''}</span><b>${total(s)}${s.name==='Fray'?' <span class="note">/ '+ranged(s)+' vs ranged</span>':''}</b></div>`).join('')}</div></section>
+  <div class="sg"><section><h4>Rep</h4><div class="sl">${REPS.filter(([k])=>+C.rep[k]).map(([k,n])=>`<div><span>${n}</span><b>${C.rep[k]}</b></div>`).join('')||'<p class="note">None</p>'}</div></section>
+  <section><h4>Languages</h4><p>${esc(C.languages.filter(Boolean).join(', ')||'—')}</p></section></div>
+  <div class="sg"><section><h4>Ego traits</h4><p>${esc(egoTr.join(', ')||'—')}</p></section>
+  ${psiLvl()?`<section><h4>Psi (Level ${psiLvl()}, ${esc(C.strain||'no sub-strain')})</h4><p>${esc([C.freeSleight&&C.freeSleight+' (free)',...C.sleights].filter(Boolean).join(', ')||'—')}</p></section>`:''}
+  <section><h4>Motivations</h4><p>${C.motives.filter(x=>x.t).map(x=>`<b>${esc(x.s+x.t)}</b>${x.g?' — '+esc(x.g):''}`).join('<br>')||'—'}</p></section></div>
+  <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
+  ${C.look||C.quirks||C.history?`<section><h4>Notes</h4><p style="white-space:pre-wrap">${esc([C.look,C.quirks,C.history].filter(Boolean).join('\n\n'))}</p></section>`:''}
+  <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Character Builder, Core Rules Only, Version 1.</p>`+foot();
+};
+
+/* ---------- side panel & nav ---------- */
+function renderSide(){
+  const cb=cpBreak(),mb=mpBreak(),su=skillUse(),d=derived(),I=issues();
+  const meter=(n,v,max,sub)=>`<div class="meter ${v<0?'over':''}"><div class="top"><span>${n}</span><span><b>${v}</b> left</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,(max-v)/Math.max(1,max)*100))}%"></i></div>${sub?`<div class="note" style="font-size:12px">${sub}</div>`:''}</div>`;
+  const n=Object.values(I).reduce((a,b)=>a+b.length,0);
+  $('#side').innerHTML=`<div class="sidetop"><h3>${esc(C.name||'New character')}</h3><button class="btn ghost togg" data-act="side" style="min-height:36px;padding:4px 10px">${$('#side').classList.contains('min')?'More':'Less'}</button></div>
+  <div class="sidegrid">${meter('Customization Points',cb.left,20)}${meter('Morph Points',mb.left,mb.budget,C.morph?esc(C.morph):'No morph yet')}${meter('Skill points',su.unspent,su.p.active+su.p.know,su.extra?`+${su.extra} bought with CP`:'unassigned')}</div>
+  <div class="more"><div class="cpl">${Object.entries(cb.r).filter(([,v])=>v).map(([k,v])=>`<span>${k}</span><span>${v>0?v:'+'+(-v)}</span>`).join('')}</div>
+  <div class="pools">${['Insight','Moxie','Vigor','Flex'].map(k=>`<div><b>${d.pools[k]}</b>${k}</div>`).join('')}</div>
+  <div class="note">${n?`${n} thing${n>1?'s':''} to sort out`:'All rules satisfied'}</div>
+  ${n?`<ul class="issues">${Object.values(I).flat().slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+  <p class="note" style="font-size:12px">Saved on this device.</p></div>`;
+}
+function renderNav(){
+  const I=issues();
+  $('#navlist').innerHTML=STEPS.map(([k,n,num],i)=>`<button data-act="go" data-i="${i}" class="${i===step?'on':''} ${I[k]?'bad':(i>0&&i<STEPS.length-1&&visited(k)?'done':'')}"><span class="n">${num||(i?'✓':'•')}</span>${n}</button>`).join('');
+}
+function visited(k){return({background:C.background,career:C.career,interest:C.interest,faction:C.faction||C.factionKnow,aptitudes:C.template,skills:C.skills.length,languages:C.languages.length,flex:true,rep:Object.keys(C.rep).length,custom:true,derived:C.template,morph:C.morph,motives:C.motives[0].t,final:C.name})[k]}
+function render(keepScroll){
+  const y=scrollY;
+  $('#main').innerHTML=V[STEPS[step][0]]();
+  renderNav();renderSide();
+  if(!keepScroll)scrollTo(0,0);else scrollTo(0,y);
+  saveLib();
+  window.claude?.hot?.snapshot?.(()=>({C,step}));
+}
+function soft(){renderSide();renderNav();saveLib()}
+
+/* ---------- events ---------- */
+function setPts(id,v){const s=C.skills.find(x=>x.id===id);if(s)s.pts=Math.max(0,Math.min(cap(s)-base(s)+0,v))}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,ds=b.dataset;
+  if(b.tagName==='A')e.preventDefault();
+  switch(a){
+    case 'go':step=+ds.i;render();return;
+    case 'set':C[ds.k]=ds.v;break;
+    case 'pick':C[ds.k]=ds.v;C.lastRoll=null;break;
+    case 'roll':{const l=pkgList(ds.k);const r=Math.floor(Math.random()*l.length);C[ds.k]=l[r].name;C.lastRoll={k:ds.k,r:ds.k==='background'?'a '+(r+1):'on the table'};break}
+    case 'opt':C.choice[ds.ck]={...C.choice[ds.ck],opt:ds.v};break;
+    case 'faction':C.faction=ds.v;C.factionKnow=ds.v?({Regional:'Regional Culture',Scum:'Scum'}[ds.v]||ds.v.split('/').map(x=>x+'s').join('/')):'';break;
+    case 'template':{const t=D.templates.find(x=>x.name===ds.v);C.template=t.name;C.apt={...t.apt};break}
+    case 'apt':C.apt[ds.id]=Math.max(5,Math.min(30,C.apt[ds.id]+ +ds.d));break;
+    case 'pts':{const s=C.skills.find(x=>x.id===ds.id);setPts(ds.id,(s.pts||0)+ +ds.d);break}
+    case 'rmskill':C.skills=C.skills.filter(s=>s.id!==ds.id);C.specs=C.specs.filter(p=>p.skill!==ds.id);break;
+    case 'addskill':{const n=$('#addsk').value;if(ALWAYS.includes(n)&&C.skills.some(x=>x.name===n))break;const s={id:uid(),name:n,field:FIELDSK.includes(n)?'':null,pts:0};if(n==='Know')s.apt='COG';if(n==='Exotic Skill')s.apt='REF';C.skills.push(s);break}
+    case 'rebuild':buildSkills();break;
+    case 'addlang':C.languages.push('');break;
+    case 'rmlang':C.languages.splice(+ds.i,1);break;
+    case 'flex':C.flexBought=Math.max(0,Math.min(2,C.flexBought+ +ds.d));break;
+    case 'rep':C.rep[ds.id]=Math.max(0,Math.min(80,(+C.rep[ds.id]||0)+ +ds.d));break;
+    case 'ttab':ttab=ds.v;break;
+    case 'mtab':mtab=ds.v;break;
+    case 'tagain':{const[cat,n]=ds.k.split('|');(cat.startsWith('ego')?C.egoTraits:C.morphTraits).push({name:n,level:1,neg:cat.endsWith('Neg'),note:''});break}
+    case 'addspec':C.specs.push({skill:C.skills[0].id,name:''});break;
+    case 'rmspec':C.specs.splice(+ds.i,1);break;
+    case 'gmmp':C.gmMP=Math.max(0,Math.min(20,(+C.gmMP||0)+ +ds.d));break;
+    case 'morph':C.morph=ds.v;if(!/Biomorph|Uplift/.test(morph().type))C.cyber=false;if(!/Info/.test(morph().type))C.infoPack=false;break;
+    case 'addgear':C.extraGear.push({name:'',cx:'Min'});break;
+    case 'rmgear':C.extraGear.splice(+ds.i,1);break;
+    case 'gcx':C.extraGear[+ds.i].cx=ds.v;break;
+    case 'msign':C.motives[+ds.i].s=ds.v;break;
+    case 'facmot':C.motives[0]={s:'+',t:C.faction+' Interests',g:C.motives[0].g};break;
+    case 'side':$('#side').classList.toggle('min');renderSide();return;
+    case 'new':C=blank();step=1;render();return;
+    case 'open':C=Object.assign(blank(),lib.chars[ds.id]);fixApt(C);step=+C.at||0;render();return;
+    case 'dupe':{const c=JSON.parse(JSON.stringify(lib.chars[ds.id]));c.id=uid();c.name=(c.name||'Unnamed')+' (copy)';lib.chars[c.id]=c;break}
+    case 'del':return confirmDlg(`Delete ${esc(lib.chars[ds.id].name||'this character')}? This can’t be undone.`,()=>{delete lib.chars[ds.id];if(C.id===ds.id){C=Object.values(lib.chars)[0]||blank()}render(true)});
+    case 'import':return importDlg();
+    case 'copycode':return copy(JSON.stringify(C),b,'Copied');
+    case 'copytext':return copy($('#sheet').innerText,b,'Copied');
+    case 'dlsheet':return dlSheet(b);
+    case 'dlzip':return dlZip(b);
+    case 'print':window.print();return;
+    case 'dlcode':return saveBlob(new Blob([JSON.stringify(C)],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
+    case 'closedlg':closeDlg();return;
+  }
+  render(true);
+});
+document.addEventListener('input',e=>{
+  const t=e.target,ds=t.dataset;
+  if(ds.bind){C[ds.bind]=t.value;if(ds.bind==='factionKnow'){}soft();return}
+  if(ds.choice){C.choice[ds.choice]={...C.choice[ds.choice],field:t.value};soft();return}
+  if(ds.sfield){const s=C.skills.find(x=>x.id===ds.sfield);s.field=t.value;soft();return}
+  if(ds.lang!=null){C.languages[+ds.lang]=t.value;soft();return}
+  if(ds.tnote){const[cat,n,i]=ds.tnote.split('|');const arr=(cat.startsWith('ego')?C.egoTraits:C.morphTraits).filter(x=>x.name===n&&!!x.neg===cat.endsWith('Neg')&&!x.strain);if(arr[+i])arr[+i].note=t.value;soft();return}
+  if(ds.spname!=null){C.specs[+ds.spname].name=t.value;soft();return}
+  if(ds.gname!=null){C.extraGear[+ds.gname].name=t.value;soft();return}
+  if(ds.mot){const[i,k]=ds.mot.split('|');C.motives[+i][k]=t.value;soft();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,ds=t.dataset;
+  if(ds.num){const v=Math.round(+t.value||0);
+    if(ds.num==='apt')C.apt[ds.id]=Math.max(5,Math.min(30,v));
+    else if(ds.num==='pts')setPts(ds.id,v);
+    else if(ds.num==='rep')C.rep[ds.id]=Math.max(0,Math.min(80,v));
+    else if(ds.num==='flex')C.flexBought=Math.max(0,Math.min(2,v));
+    else if(ds.num==='gmmp')C.gmMP=Math.max(0,Math.min(20,v));
+    return render(true)}
+  if(ds.sapt){C.skills.find(x=>x.id===ds.sapt).apt=t.value;return render(true)}
+  if(ds.trait){const[cat,n]=ds.trait.split('|');const arr=cat.startsWith('ego')?C.egoTraits:C.morphTraits,neg=cat.endsWith('Neg');
+    if(t.checked)arr.push({name:n,level:1,neg,note:''});else{for(let i=arr.length-1;i>=0;i--)if(arr[i].name===n&&!!arr[i].neg===neg&&!arr[i].strain)arr.splice(i,1)}
+    if(n==='Psi'&&!t.checked){C.sleights=[];C.strain='';C.strainTrait='';C.freeSleight=''}
+    return render(true)}
+  if(ds.tlvl){const[cat,n]=ds.tlvl.split('|');const arr=cat.startsWith('ego')?C.egoTraits:C.morphTraits;arr.filter(x=>x.name===n&&!!x.neg===cat.endsWith('Neg')).forEach(x=>x.level=+t.value);if(n==='Psi'&&+t.value<2)C.sleights=C.sleights.filter(s=>!D.sleights.gamma.some(g=>g.name===s));return render(true)}
+  if(ds.sleight){const n=ds.sleight;C.sleights=t.checked?[...new Set([...C.sleights,n])]:C.sleights.filter(x=>x!==n);return render(true)}
+  if(ds.bind2){C[ds.bind2]=t.value;if(ds.bind2==='strain'){C.strainTrait='';C.freeSleight=''}if(ds.bind2==='freeSleight')C.sleights=C.sleights.filter(x=>x!==t.value);return render(true)}
+  if(ds.check){C[ds.check]=t.checked;return render(true)}
+  if(ds.spsk!=null){C.specs[+ds.spsk].skill=t.value;return render(true)}
+});
+async function copy(text,b,ok){try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=ok;setTimeout(()=>b.textContent=o,1500)}catch(e){showText(text)}}
+function showDlg(html){closeDlg();dlg=document.createElement('div');dlg.className='dlg';dlg.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.append(dlg)}
+function closeDlg(){dlg?.remove();dlg=null}
+function confirmDlg(t,fn){showDlg(`<p>${t}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-ok">Delete</button></div>`);$('#dlg-ok').onclick=()=>{closeDlg();fn()}}
+function showText(t){showDlg(`<p>Copy this text:</p><textarea id="dlg-txt" style="min-height:200px">${esc(t)}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="closedlg">Done</button></div>`);$('#dlg-txt').select()}
+function importDlg(){showDlg(`<h3>Import a character</h3><p class="note">Paste a character code copied from this app’s sheet page, or open a saved character file.</p><input type="file" id="dlg-file" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="dlg-imp" style="min-height:160px"></textarea><p id="dlg-err" class="note" style="color:var(--acc)"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-go">Import</button></div>`);
+  $('#dlg-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#dlg-imp').value=await f.text()};
+  $('#dlg-go').onclick=()=>{try{const c=JSON.parse($('#dlg-imp').value);if(!c||typeof c!=='object'||!c.apt)throw 0;const n=Object.assign(blank(),c);n.id=uid();lib.chars[n.id]=n;C=n;closeDlg();step=STEPS.length-1;render()}catch(e){$('#dlg-err').textContent='That doesn’t look like a character code.'}}}
+async function dlSheet(b){
+  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(C.name||'Character')}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>${css.replace(/<\//g,'<\\/')}body{padding:20px;max-width:1000px;margin:auto}</style></head><body>${$('#sheet').outerHTML}<p class="credit">Eclipse Phase Second Edition © Posthuman Studios, CC BY-NC-SA 4.0. Unofficial fan tool.</p></body></html>`;
+  const fn=(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.html',blob=new Blob([html],{type:'text/html'});
+  if(STANDALONE&&!downloads)return saveBlob(blob,fn);
+  try{await downloads.save({filename:fn,data:blob})}catch(e){b.textContent='Download declined'}
+}
+async function offlineHtml(){
+  if(STANDALONE)return PRISTINE;
+  const [h,d]=await Promise.all([fetch('index.html').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.text()})]);
+  JSON.parse(d);
+  return h.replace('<script>\n{','<script type="application/json" id="ep-data">'+d.replace(/</g,'\\u003c')+'<\/script>\n<script>\n{');
+}
+function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>window.JSZip?ok(window.JSZip):no();s.onerror=no;document.head.append(s)})}
+async function dlZip(b){
+  const msg=$('#dlzip-msg'),say=t=>{if(msg)msg.textContent=t};
+  if(!STANDALONE&&!window.claude){const a=document.createElement('a');a.href=encodeURIComponent(APPNAME+'.zip');a.download=APPNAME+'.zip';document.body.append(a);a.click();a.remove();return}
+  b.disabled=true;say('Packing…');
+  try{
+    const html=await offlineHtml();
+    let blob,fn;
+    try{const Z=await loadJSZip();const z=new Z();const f=z.folder(APPNAME);f.file(APPNAME+'.html',html);f.file('READ ME FIRST.txt',README);blob=await z.generateAsync({type:'blob',mimeType:'application/zip'});fn=APPNAME+'.zip'}
+    catch(e){blob=new Blob([html],{type:'text/html'});fn=APPNAME+'.html'}
+    if(downloads){await downloads.save({filename:fn,data:blob});say('')}
+    else if(window.claude){say('Downloading isn’t available in this view. Open the app from its web link, or ask your GM for the zip.')}
+    else{saveBlob(blob,fn);say(fn.endsWith('.zip')?'':'No internet, so this saved the single page instead of a zip.')}
+  }catch(e){say('Couldn’t make the download. Try again.')}
+  b.disabled=false;
+}
+function saveBlob(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- boot ---------- */
+async function start(snap){
+  try{
+    const inl=document.getElementById('ep-data');
+    if(inl)D=JSON.parse(inl.textContent);else{const r=await fetch('data.json');D=await r.json()}
+  }catch(e){$('#main').innerHTML='<p>Couldn’t load the rules data. Reload the page to try again.</p>';return}
+  loadLib();
+  if(innerWidth<1100)$('#side').classList.add('min');
+  C=(snap&&snap.C)||lib.chars[lib.current]||blank();
+  C=Object.assign(blank(),C);fixApt(C);
+  step=snap&&snap.step!=null?snap.step:(+C.at||0);
+  render();
+  try{downloads=await window.claude?.use?.('downloads');if(downloads&&step===STEPS.length-1)render(true)}catch(e){}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
