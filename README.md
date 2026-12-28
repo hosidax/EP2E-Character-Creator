@@ -2,7 +2,7 @@
 
 A step-by-step character creation app for **Eclipse Phase Second Edition**, built for tablets. It walks players through the book's 13 steps one screen at a time and handles the math: the 20 Customization Points, Morph Points, the skill cap of 80, and derived stats. At the end you get a finished character sheet.
 
-**Use it here:** https://hosidax.github.io/EP2E-Character-Creator/
+**Use it here:** https://hosidax.github.io/EgoFabber/
 
 ## What's in it
 
