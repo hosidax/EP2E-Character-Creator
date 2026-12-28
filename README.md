@@ -18,7 +18,7 @@ A step-by-step character creation app for **Eclipse Phase Second Edition**, buil
 
 ## Earlier versions
 
-[Version 1](../../tree/5ecb760), with its offline zip, is kept in this repository’s history. The link above always runs the newest one.
+Past versions are archived under [Releases](https://github.com/hosidax/EgoFabber/releases), each with its offline zip. The link above always runs the newest one.
 
 ## Files
 
