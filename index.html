@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eclipse Phase Character Builder - Core Rules Only - Version 1</title>
-<meta name="claude:search" content="A step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
+<title>Ego Fabber - Core Rules Only - Version 1.1</title>
+<meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -37,7 +37,7 @@ button{cursor:pointer}
 @media(max-width:1100px){#app{grid-template-columns:minmax(0,1fr)}#nav{position:sticky;top:0;height:auto;z-index:5;padding:8px;display:flex;gap:4px;overflow-x:auto}#nav h1,#nav .sub{display:none}#navlist{display:flex;gap:4px}#nav button{width:auto;flex:none;white-space:nowrap}#side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:46vh;border-left:0;border-top:2px solid var(--ink);z-index:6;padding:10px 14px}#side.min .more{display:none}#main{padding-bottom:180px}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Eclipse Phase</h1><div class="sub">Character Builder · Core Rules Only · Version 1</div><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.1</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -132,7 +132,36 @@ details.tr summary::-webkit-details-marker{display:none}
 .sl{columns:2 220px;column-gap:18px;font-size:15px}
 .sl div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:2px 0;break-inside:avoid}
 .sl b{font-variant-numeric:tabular-nums}
-@media print{#nav,#side,.noprint{display:none!important}#app{display:block}.sheet{border:0}}
+#navtog[hidden]{display:none!important}
+.ar{font:700 22px/1 "Chakra Petch",system-ui,sans-serif}
+.sidebtns{display:flex;gap:6px;flex:none}
+.sidebtns .btn{min-height:40px;padding:4px 10px;font-size:14px}
+.sidetop h3{overflow-wrap:anywhere}
+.exports{display:grid;gap:8px;margin:10px 0 16px}
+.exports .btn{padding:8px 12px;font-size:15px}
+@media(min-width:1101px){
+.onsheet .sidetop{flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.onsheet #side.min .more{display:none}
+.navshut{grid-template-columns:56px minmax(0,1fr) 270px!important}
+.sideshut{grid-template-columns:230px minmax(0,1fr) 56px!important}
+.navshut.sideshut{grid-template-columns:56px minmax(0,1fr) 56px!important}
+.navshut #nav,.sideshut #side{padding:0;overflow:hidden}
+.navshut #nav h1,.navshut #nav .sub{display:none}
+.navshut #navtog,.rail{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:100%;padding:18px 0;border:0;border-radius:0;background:none;color:inherit;font-weight:600;font-size:15px}
+.navshut #navtog span:last-child,.rail span:last-child{writing-mode:vertical-rl}
+}
+.navshut #navlist{display:none!important}
+@media(max-width:1100px){
+#navtog{border:1.5px solid currentColor!important}
+.navshut #nav{padding:4px 8px}
+.sideshut #side{padding:0}
+.rail{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:0;background:none;color:inherit;font-weight:600}
+.rail .ar{transform:rotate(90deg)}
+.exports{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.onsheet #side{max-height:70vh}
+.sideshut #main{padding-bottom:90px}
+}
+@media print{#main{padding:0!important}#nav,#side,.noprint{display:none!important}#app{display:block}.sheet{border:0}}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:20;padding:16px}
 .dlg>div{background:var(--pan);border-radius:14px;padding:20px;max-width:560px;width:100%}
 </style>
@@ -148,8 +177,12 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Eclipse Phase Character Builder - Core Rules Only - Version 1";
-const README="ECLIPSE PHASE CHARACTER BUILDER - CORE RULES ONLY - VERSION 1 (offline copy)\n==============================================================================\n\nThis folder holds one file, \"Eclipse Phase Character Builder - Core Rules Only - Version 1.html\". It is the\nwhole app: all the rules data is built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen:\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.1";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.1 (offline copy)\n=========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.1.html\". It is the\nwhole app: all the rules data is built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
+let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
+const onSheet=()=>STEPS[step][0]==='sheet';
+const sideMode=()=>onSheet()?sideSheet:(sideMin?'less':'more');
 let D=null,C=null,step=0,lib={chars:{},current:null},downloads=null,ttab='egoPos',mtab='All',dlg=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -485,8 +518,7 @@ V.sheet=()=>{
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
   const specs=s=>C.specs.filter(p=>p.skill===s.id&&p.name).map(p=>p.name);
   const egoTr=C.egoTraits.map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':'')).concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
-  return H('Character sheet','Done',`<div class="row noprint">${STANDALONE?'<button class="btn pri" data-act="print">Print sheet</button>':''}<button class="btn ${STANDALONE?'':'pri'}" data-act="dlsheet" ${downloads||STANDALONE?'':'hidden'}>Download sheet</button>${STANDALONE?'<button class="btn ghost" data-act="dlcode">Save character file</button>':''}<button class="btn" data-act="copycode">Copy character code</button><button class="btn ghost" data-act="copytext">Copy as text</button></div>`)+
-  (all.length?`<div class="panel noprint"><b>Still to sort out</b><ul class="issues">${all.map(([k,a])=>a.map(t=>`<li><a href="#" data-act="go" data-i="${STEPS.findIndex(s=>s[0]===k)}" style="color:inherit">${esc(t)}</a></li>`).join('')).join('')}</ul></div>`:'<div class="msg info noprint">Everything checks out against the creation rules.</div>')+
+  return (all.length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${all.map(([k,a])=>a.map(t=>`<li><a href="#" data-act="go" data-i="${STEPS.findIndex(s=>s[0]===k)}" style="color:inherit">${esc(t)}</a></li>`).join('')).join('')}</ul></div>`:'')+
   `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,C.background,C.career,C.interest,C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
@@ -501,15 +533,31 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4><p style="white-space:pre-wrap">${esc([C.look,C.quirks,C.history].filter(Boolean).join('\n\n'))}</p></section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Character Builder, Core Rules Only, Version 1.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.1.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
+function exportBtns(){
+  const files=!INCLAUDE||downloads;
+  return `<div class="exports">${INCLAUDE?'':'<button class="btn pri" data-act="print">Print sheet</button>'}${files?`<button class="btn" data-act="dlsheet">Download sheet</button><button class="btn" data-act="dlcode">Save character file</button>`:''}<button class="btn" data-act="copycode">Copy character code</button><button class="btn" data-act="copytext">Copy as text</button></div>`;
+}
+function layout(){
+  const sh=onSheet(),m=sideMode();
+  $('#app').classList.toggle('onsheet',sh);
+  $('#app').classList.toggle('navshut',sh&&!navOpen);
+  $('#app').classList.toggle('sideshut',m==='collapsed');
+  $('#side').classList.toggle('min',m==='less');
+  const t=$('#navtog');t.hidden=!sh;t.setAttribute('aria-expanded',navOpen);t.setAttribute('aria-label',navOpen?'Collapse steps':'Show steps');
+  t.innerHTML=navOpen?'<span class="ar">‹</span><span>Collapse</span>':'<span class="ar">›</span><span>Steps</span>';
+}
 function renderSide(){
+  layout();
+  const mode=sideMode();
+  if(mode==='collapsed'){$('#side').innerHTML='<button class="rail" data-act="sidemode" data-v="less" aria-expanded="false" aria-label="Show character panel"><span class="ar">‹</span><span>Character</span></button>';return}
   const cb=cpBreak(),mb=mpBreak(),su=skillUse(),d=derived(),I=issues();
   const meter=(n,v,max,sub)=>`<div class="meter ${v<0?'over':''}"><div class="top"><span>${n}</span><span><b>${v}</b> left</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,(max-v)/Math.max(1,max)*100))}%"></i></div>${sub?`<div class="note" style="font-size:12px">${sub}</div>`:''}</div>`;
   const n=Object.values(I).reduce((a,b)=>a+b.length,0);
-  $('#side').innerHTML=`<div class="sidetop"><h3>${esc(C.name||'New character')}</h3><button class="btn ghost togg" data-act="side" style="min-height:36px;padding:4px 10px">${$('#side').classList.contains('min')?'More':'Less'}</button></div>
+  $('#side').innerHTML=`<div class="sidetop"><h3>${esc(C.name||'New character')}</h3>${onSheet()?`<span class="sidebtns"><button class="btn ghost" data-act="sidemode" data-v="${mode==='less'?'more':'less'}">${mode==='less'?'More':'Less'}</button><button class="btn ghost" data-act="sidemode" data-v="collapsed" aria-expanded="true">Collapse</button></span>`:`<button class="btn ghost togg" data-act="side" style="min-height:36px;padding:4px 10px">${mode==='less'?'More':'Less'}</button>`}</div>${onSheet()?exportBtns():''}
   <div class="sidegrid">${meter('Customization Points',cb.left,20)}${meter('Morph Points',mb.left,mb.budget,C.morph?esc(C.morph):'No morph yet')}${meter('Skill points',su.unspent,su.p.active+su.p.know,su.extra?`+${su.extra} bought with CP`:'unassigned')}</div>
   <div class="more"><div class="cpl">${Object.entries(cb.r).filter(([,v])=>v).map(([k,v])=>`<span>${k}</span><span>${v>0?v:'+'+(-v)}</span>`).join('')}</div>
   <div class="pools">${['Insight','Moxie','Vigor','Flex'].map(k=>`<div><b>${d.pools[k]}</b>${k}</div>`).join('')}</div>
@@ -524,6 +572,7 @@ function renderNav(){
 function visited(k){return({background:C.background,career:C.career,interest:C.interest,faction:C.faction||C.factionKnow,aptitudes:C.template,skills:C.skills.length,languages:C.languages.length,flex:true,rep:Object.keys(C.rep).length,custom:true,derived:C.template,morph:C.morph,motives:C.motives[0].t,final:C.name})[k]}
 function render(keepScroll){
   const y=scrollY;
+  if(step!==shownStep){shownStep=step;navOpen=false;sideSheet='collapsed'}
   $('#main').innerHTML=V[STEPS[step][0]]();
   renderNav();renderSide();
   if(!keepScroll)scrollTo(0,0);else scrollTo(0,y);
@@ -567,7 +616,9 @@ document.addEventListener('click',async e=>{
     case 'gcx':C.extraGear[+ds.i].cx=ds.v;break;
     case 'msign':C.motives[+ds.i].s=ds.v;break;
     case 'facmot':C.motives[0]={s:'+',t:C.faction+' Interests',g:C.motives[0].g};break;
-    case 'side':$('#side').classList.toggle('min');renderSide();return;
+    case 'side':sideMin=!sideMin;renderSide();return;
+    case 'sidemode':sideSheet=ds.v;renderSide();$('#side [data-act=sidemode]').focus({preventScroll:true});return;
+    case 'navtog':navOpen=!navOpen;layout();return;
     case 'new':C=blank();step=1;render();return;
     case 'open':C=Object.assign(blank(),lib.chars[ds.id]);fixApt(C);step=+C.at||0;render();return;
     case 'dupe':{const c=JSON.parse(JSON.stringify(lib.chars[ds.id]));c.id=uid();c.name=(c.name||'Unnamed')+' (copy)';lib.chars[c.id]=c;break}
@@ -578,7 +629,7 @@ document.addEventListener('click',async e=>{
     case 'dlsheet':return dlSheet(b);
     case 'dlzip':return dlZip(b);
     case 'print':window.print();return;
-    case 'dlcode':return saveBlob(new Blob([JSON.stringify(C)],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
+    case 'dlcode':return saveFile(new Blob([JSON.stringify(C)],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
     case 'closedlg':closeDlg();return;
   }
   render(true);
@@ -626,8 +677,7 @@ async function dlSheet(b){
   const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(C.name||'Character')}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>${css.replace(/<\//g,'<\\/')}body{padding:20px;max-width:1000px;margin:auto}</style></head><body>${$('#sheet').outerHTML}<p class="credit">Eclipse Phase Second Edition © Posthuman Studios, CC BY-NC-SA 4.0. Unofficial fan tool.</p></body></html>`;
   const fn=(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.html',blob=new Blob([html],{type:'text/html'});
-  if(STANDALONE&&!downloads)return saveBlob(blob,fn);
-  try{await downloads.save({filename:fn,data:blob})}catch(e){b.textContent='Download declined'}
+  return saveFile(blob,fn);
 }
 async function offlineHtml(){
   if(STANDALONE)return PRISTINE;
@@ -645,12 +695,14 @@ async function dlZip(b){
     let blob,fn;
     try{const Z=await loadJSZip();const z=new Z();const f=z.folder(APPNAME);f.file(APPNAME+'.html',html);f.file('READ ME FIRST.txt',README);blob=await z.generateAsync({type:'blob',mimeType:'application/zip'});fn=APPNAME+'.zip'}
     catch(e){blob=new Blob([html],{type:'text/html'});fn=APPNAME+'.html'}
-    if(downloads){await downloads.save({filename:fn,data:blob});say('')}
+    if(downloads){say('');await saveFile(blob,fn)}
     else if(window.claude){say('Downloading isn’t available in this view. Open the app from its web link, or ask your GM for the zip.')}
     else{saveBlob(blob,fn);say(fn.endsWith('.zip')?'':'No internet, so this saved the single page instead of a zip.')}
   }catch(e){say('Couldn’t make the download. Try again.')}
   b.disabled=false;
 }
+// Cancelling the save prompt needs no message: nothing changed.
+async function saveFile(blob,fn){if(downloads){try{await downloads.save({filename:fn,data:blob})}catch(e){}}else saveBlob(blob,fn)}
 function saveBlob(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* ---------- boot ---------- */
@@ -660,7 +712,7 @@ async function start(snap){
     if(inl)D=JSON.parse(inl.textContent);else{const r=await fetch('data.json');D=await r.json()}
   }catch(e){$('#main').innerHTML='<p>Couldn’t load the rules data. Reload the page to try again.</p>';return}
   loadLib();
-  if(innerWidth<1100)$('#side').classList.add('min');
+  sideMin=innerWidth<=1100;
   C=(snap&&snap.C)||lib.chars[lib.current]||blank();
   C=Object.assign(blank(),C);fixApt(C);
   step=snap&&snap.step!=null?snap.step:(+C.at||0);
