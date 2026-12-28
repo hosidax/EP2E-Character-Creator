@@ -18,7 +18,7 @@ A step-by-step character creation app for **Eclipse Phase Second Edition**, buil
 
 ## Earlier versions
 
-Past versions are kept as [tags](../../tags). Each one has that version’s app and offline zip. The link above always runs the newest one.
+[Version 1](../../tree/5ecb760), with its offline zip, is kept in this repository’s history. The link above always runs the newest one.
 
 ## Files
 
