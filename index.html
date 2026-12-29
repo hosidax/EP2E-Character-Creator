@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.1</title>
+<title>Ego Fabber - Core Rules Only - Version 1.1.1</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -34,10 +34,10 @@ button{cursor:pointer}
 #nav button.bad .n{border-color:var(--acc);color:var(--acc)}
 #main{padding:26px clamp(16px,3vw,40px) 120px}
 #side{background:var(--pan);border-left:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
-@media(max-width:1100px){#app{grid-template-columns:minmax(0,1fr)}#nav{position:sticky;top:0;height:auto;z-index:5;padding:8px;display:flex;gap:4px;overflow-x:auto}#nav h1,#nav .sub{display:none}#navlist{display:flex;gap:4px}#nav button{width:auto;flex:none;white-space:nowrap}#side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:46vh;border-left:0;border-top:2px solid var(--ink);z-index:6;padding:10px 14px}#side.min .more{display:none}#main{padding-bottom:180px}}
+@media(max-width:1100px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#nav{position:sticky;top:0;height:auto;z-index:5;padding:8px;display:flex;gap:4px;overflow-x:auto}#nav h1,#nav .sub{display:none}#navlist{display:flex;gap:4px}#nav button{width:auto;flex:none;white-space:nowrap}#side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:46vh;border-left:0;border-top:2px solid var(--ink);z-index:6;padding:10px 14px}#side.min .more{display:none}#main{padding-bottom:180px}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.1</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.1.1</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -129,6 +129,8 @@ details.tr summary::-webkit-details-marker{display:none}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 .kv div{background:var(--pan2);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--mut)}
 .kv b{display:block;font:700 19px "Chakra Petch",system-ui,sans-serif;color:var(--ink)}
+.sheet .kv{grid-template-columns:repeat(auto-fill,88px)}
+.sheet .kv div{padding:6px 4px;text-align:center;white-space:nowrap}
 .sl{columns:2 220px;column-gap:18px;font-size:15px}
 .sl div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:2px 0;break-inside:avoid}
 .sl b{font-variant-numeric:tabular-nums}
@@ -137,14 +139,15 @@ details.tr summary::-webkit-details-marker{display:none}
 .sidebtns{display:flex;gap:6px;flex:none}
 .sidebtns .btn{min-height:40px;padding:4px 10px;font-size:14px}
 .sidetop h3{overflow-wrap:anywhere}
+.onsheet #side.min .more,.onsheet #side.min .sidegrid{display:none}
+.onsheet #side.min .exports{margin-bottom:4px}
 .exports{display:grid;gap:8px;margin:10px 0 16px}
 .exports .btn{padding:8px 12px;font-size:15px}
 @media(min-width:1101px){
 .onsheet .sidetop{flex-wrap:wrap;gap:8px;margin-bottom:4px}
-.onsheet #side.min .more{display:none}
-.navshut{grid-template-columns:56px minmax(0,1fr) 270px!important}
+.navshut{grid-template-columns:32px minmax(0,1fr) 270px!important}
 .sideshut{grid-template-columns:230px minmax(0,1fr) 56px!important}
-.navshut.sideshut{grid-template-columns:56px minmax(0,1fr) 56px!important}
+.navshut.sideshut{grid-template-columns:32px minmax(0,1fr) 56px!important}
 .navshut #nav,.sideshut #side{padding:0;overflow:hidden}
 .navshut #nav h1,.navshut #nav .sub{display:none}
 .navshut #navtog,.rail{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:100%;padding:18px 0;border:0;border-radius:0;background:none;color:inherit;font-weight:600;font-size:15px}
@@ -152,8 +155,9 @@ details.tr summary::-webkit-details-marker{display:none}
 }
 .navshut #navlist{display:none!important}
 @media(max-width:1100px){
-#navtog{border:1.5px solid currentColor!important}
-.navshut #nav{padding:4px 8px}
+.navshut #nav{padding:0}
+.navshut #navtog{width:100%;min-height:32px;padding:0 18px;gap:12px;border-radius:0;font-weight:600;font-size:15px}
+.navshut #navtog .ar{transform:rotate(90deg)}
 .sideshut #side{padding:0}
 .rail{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:0;background:none;color:inherit;font-weight:600}
 .rail .ar{transform:rotate(90deg)}
@@ -161,9 +165,33 @@ details.tr summary::-webkit-details-marker{display:none}
 .onsheet #side{max-height:70vh}
 .sideshut #main{padding-bottom:90px}
 }
-@media print{#main{padding:0!important}#nav,#side,.noprint{display:none!important}#app{display:block}.sheet{border:0}}
-.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:20;padding:16px}
-.dlg>div{background:var(--pan);border-radius:14px;padding:20px;max-width:560px;width:100%}
+@page{margin:9mm}
+@media print{
+:root{color-scheme:light!important}
+html,body{background:#fff!important}
+body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3}
+#nav,#side,.noprint,.dlg{display:none!important}
+#app{display:block;min-height:0}
+#main{padding:0!important}
+.sheet{border:0;border-radius:0;padding:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet h2{font-size:26px}
+.sheet .who{margin:2px 0 8px}
+.sheet section{margin-top:7px}
+.sheet h4{font-size:13px;margin-bottom:4px;padding-bottom:2px;break-after:avoid}
+.sheet p{margin:3px 0!important;font-size:11.5px!important}
+.sheet .note{font-size:11px}
+.sheet .apts div{padding:3px 2px;font-size:11px;border-radius:7px}
+.sheet .apts b{font-size:20px;line-height:1.2}
+.sheet .kv{grid-template-columns:repeat(auto-fill,80px);gap:4px}
+.sheet .kv div{padding:3px 2px;font-size:11px}
+.sheet .kv b{font-size:15px;line-height:1.2}
+.sheet .sl{font-size:12px}
+.sheet .skills .sl{columns:2}
+.sheet .sl div{padding:.5px 0}
+.sheet .sg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.sheet .notes+.notes{margin-top:4px!important}
+.credit{font-size:9px;margin:8px 0 0;max-width:none}
+}
 </style>
 
 <script>
@@ -177,8 +205,8 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.1";
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.1 (offline copy)\n=========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.1.html\". It is the\nwhole app: all the rules data is built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.1.1";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.1.1 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.1.1.html\". It is the\nwhole app: all the rules data is built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
 const onSheet=()=>STEPS[step][0]==='sheet';
@@ -524,16 +552,16 @@ V.sheet=()=>{
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
   ${m?`<p style="margin:4px 0;font-size:15px"><b>Movement:</b> ${esc(m['Movement Rate']||'—')}<br><b>Ware:</b> ${esc(m.Ware||'—')}<br><b>Morph traits:</b> ${esc([m['Morph Traits'],...C.morphTraits.map(t=>t.name+(t.level>1?' '+t.level:'')+(t.note?' ('+t.note+')':''))].filter(Boolean).join(', ')||'—')}${m.Notes?'<br><b>Notes:</b> '+esc(m.Notes):''}</p>`:''}</section>
-  <section><h4>Skills</h4><div class="sl">${sk.map(s=>`<div><span>${esc(label(s))}${specs(s).length?' <span class="note">('+esc(specs(s).join(', '))+')</span>':''}</span><b>${total(s)}${s.name==='Fray'?' <span class="note">/ '+ranged(s)+' vs ranged</span>':''}</b></div>`).join('')}</div></section>
+  <section class="skills"><h4>Skills</h4><div class="sl">${sk.map(s=>`<div><span>${esc(label(s))}${specs(s).length?' <span class="note">('+esc(specs(s).join(', '))+')</span>':''}</span><b>${total(s)}${s.name==='Fray'?' <span class="note">/ '+ranged(s)+' vs ranged</span>':''}</b></div>`).join('')}</div></section>
   <div class="sg"><section><h4>Rep</h4><div class="sl">${REPS.filter(([k])=>+C.rep[k]).map(([k,n])=>`<div><span>${n}</span><b>${C.rep[k]}</b></div>`).join('')||'<p class="note">None</p>'}</div></section>
   <section><h4>Languages</h4><p>${esc(C.languages.filter(Boolean).join(', ')||'—')}</p></section></div>
   <div class="sg"><section><h4>Ego traits</h4><p>${esc(egoTr.join(', ')||'—')}</p></section>
   ${psiLvl()?`<section><h4>Psi (Level ${psiLvl()}, ${esc(C.strain||'no sub-strain')})</h4><p>${esc([C.freeSleight&&C.freeSleight+' (free)',...C.sleights].filter(Boolean).join(', ')||'—')}</p></section>`:''}
   <section><h4>Motivations</h4><p>${C.motives.filter(x=>x.t).map(x=>`<b>${esc(x.s+x.t)}</b>${x.g?' — '+esc(x.g):''}`).join('<br>')||'—'}</p></section></div>
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
-  ${C.look||C.quirks||C.history?`<section><h4>Notes</h4><p style="white-space:pre-wrap">${esc([C.look,C.quirks,C.history].filter(Boolean).join('\n\n'))}</p></section>`:''}
+  ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.1.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.1.1.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
