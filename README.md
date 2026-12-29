@@ -1,4 +1,4 @@
-# Ego Fabber: Core Rules Only, Version 1.1.2
+# Ego Fabber: Core Rules Only, Version 1.1.3
 
 A step-by-step character creation app for **Eclipse Phase Second Edition**, built for tablets. It walks players through the book's 13 steps one screen at a time and handles the math: the 20 Customization Points, Morph Points, the skill cap of 80, and derived stats. At the end you get a finished character sheet.
 
@@ -14,7 +14,11 @@ A step-by-step character creation app for **Eclipse Phase Second Edition**, buil
 
 ## Offline copy
 
-[Download the offline zip](Ego%20Fabber%20-%20Core%20Rules%20Only%20-%20Version%201.1.2.zip). It holds a single web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. **The downloaded file won't run on iPads**, so iPad players should use the link above.
+[Download the offline zip](Ego%20Fabber%20-%20Core%20Rules%20Only%20-%20Version%201.1.3.zip). It holds a single web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. **The downloaded file won't run on iPads**, so iPad players should use the link above.
+
+## Blank character sheet
+
+[Download EgoFabber Character Sheet V1](EgoFabber%20Character%20Sheet%20V1.pdf), a two-page PDF you can type into or print. It's also under **Downloads** on the app's Start screen, and it's built into the offline copy.
 
 ## Earlier versions
 
@@ -24,8 +28,11 @@ Past versions are archived under [Releases](https://github.com/hosidax/EgoFabber
 
 - `index.html`: the app
 - `data.json`: the rules data the app reads
-- `Ego Fabber - Core Rules Only - Version 1.1.2.zip`: the offline copy
+- `Ego Fabber - Core Rules Only - Version 1.1.3.zip`: the offline copy
+- `EgoFabber Character Sheet V1.pdf`: the blank fillable character sheet
 
 ## Credits and license
 
 Rules text comes from *Eclipse Phase Second Edition* by Posthuman Studios, from the free web edition at [eclipsephase.github.io](https://eclipsephase.github.io), used under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. This is an unofficial, non-commercial fan tool, shared under the same license. You can share and adapt it for free, with credit, but not sell it.
+
+The blank sheet is adapted from the *Eclipse Phase Second Edition* character sheet by [Posthuman Studios](https://eclipsephase.com), with a new layout, fonts and redrawn pool symbols.
