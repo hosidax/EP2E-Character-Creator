@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.2</title>
+<title>Ego Fabber - Core Rules Only - Version 1.2.1</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -101,6 +101,8 @@ details.tr summary::-webkit-details-marker{display:none}
 .pools div{background:var(--pan2);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}
 .pools b{display:block;font:700 22px "Chakra Petch",system-ui,sans-serif;color:var(--ink)}
 .issues{font-size:13px;color:var(--acc);padding-left:18px;margin:4px 0}
+.issues a{color:inherit}
+.issues li{padding:3px 0}
 .sidetop{display:flex;justify-content:space-between;align-items:center}
 .togg{display:none}
 @media(max-width:1100px){.togg{display:inline-block}.sidegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sidegrid .meter{margin:0}#side.min .cpl{display:none}}
@@ -137,12 +139,13 @@ input[data-list]{padding-right:36px;background-image:url("data:image/svg+xml,%3C
 #saved td>b{font-size:1.35em;line-height:1.25;margin-right:.54em}
 #saved .acts{justify-content:flex-end;flex-wrap:nowrap}@media(max-width:640px){#saved .acts{flex-wrap:wrap}}
 .startgo{display:grid;grid-template-columns:1fr auto;column-gap:16px}.startgo>.note,.startgo>.rest{grid-column:1/-1}.startgo>.seg{justify-self:start}
-.pill.golink{position:relative;white-space:nowrap;cursor:pointer;border-color:var(--mut);color:inherit}.pill.golink::after{content:'';position:absolute;inset:-9px -6px}.pill.golink:hover,.pill.golink:focus-visible{border-color:var(--acc);color:var(--acc)}
+.pill.golink{position:relative;white-space:nowrap;cursor:pointer;border-color:var(--acc);color:var(--acc)}.pill.golink::after{content:'';position:absolute;inset:-9px -6px}
 .btn.line{background:none;border-color:var(--acc);color:var(--acc)}
 @media(max-width:640px){.startgo{grid-template-columns:1fr}.startgo>.btn{order:1;margin-top:8px}}
 .dlh{font:600 16px "Chakra Petch",system-ui,sans-serif;margin:0 0 4px}.dlh+.note{margin-top:0}
 .exports{display:grid;gap:8px;margin:10px 0 16px}
 .exports .btn{padding:8px 12px;font-size:15px}
+.exports .note:empty{display:none}
 @media(min-width:1101px){
 .onsheet .sidetop{flex-wrap:wrap;gap:8px;margin-bottom:4px}
 .navshut{grid-template-columns:32px minmax(0,1fr) 270px!important}
@@ -198,7 +201,7 @@ body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3
 </head>
 <body>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.1</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -210,12 +213,12 @@ const APTN={COG:'Cognition',INT:'Intuition',REF:'Reflexes',SAV:'Savvy',SOM:'Soma
 const APTMAP=Object.fromEntries(APTS.map(k=>[APTN[k],k]));
 const REPS=[['@','@-rep','Circle-A List: autonomists, anarchists, Titanians, scum, Extropians'],['c','c-rep','CivicNet: hypercorps, Planetary Consortium, Jovians'],['f','f-rep','Fame: media, celebrities, journalists'],['g','g-rep','Guanxi: triads, cartels, criminals'],['i','i-rep','The Eye: Firewall’s secret network'],['r','r-rep','Research Network Affiliates: scientists, Argonauts'],['x','x-rep','ExploreNet: gatecrashers, exoplanet colonists']];
 const FIELDSK=['Exotic Skill','Hardware','Know','Medicine','Pilot'];
-const STEPS=[['start','Start',''],['background','Background','1'],['career','Career','2'],['interest','Interest','3'],['faction','Faction','4'],['aptitudes','Aptitudes','5'],['skills','Skills','6'],['languages','Languages','7'],['flex','Flex','8'],['rep','Reputation','9'],['custom','Customize','10'],['derived','Derived stats','11'],['morph','Morph & gear','12'],['motives','Motivations','13'],['final','Final touches',''],['sheet','Character sheet','']];
+const STEPS=[['start','Start',''],['background','Background','1'],['career','Career','2'],['interest','Interest','3'],['faction','Faction','4'],['aptitudes','Aptitudes','5'],['skills','Skills','6'],['languages','Languages','7'],['flex','Flex','8'],['rep','Reputation','9'],['custom','Customize','10'],['derived','Derived stats','11'],['morph','Morph & gear','12'],['motives','Motivations','13'],['final','Final touches',''],['sheet','Dossier','']];
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.2";
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Character sheet\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print sheet ............ prints, or saves as a PDF from the print menu\n      Download sheet ......... saves a copy of the sheet as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.1";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.1 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.1.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const SHEETPDF="EgoFabber Character Sheet V1.1.pdf";
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
@@ -449,6 +452,8 @@ function issues(){
 }
 
 /* ---------- rendering helpers ---------- */
+// Each thing left to sort out, as a link to the step that fixes it.
+const issueLinks=I=>Object.entries(I).flatMap(([k,a])=>a.map(t=>`<li><a href="#" data-act="go" data-i="${STEPS.findIndex(s=>s[0]===k)}">${esc(t)}</a></li>`)).join('');
 const H=(t,k,l)=>`<div class="head"><div><div class="kick">${k}</div><h2>${t}</h2></div>${l||''}</div>`;
 const lede=t=>`<p class="lede">${t}</p>`;
 function msgLines(k){return(issues()[k]||[]).map(t=>`<div class="msg bad">${esc(t)}</div>`).join('')}
@@ -456,7 +461,7 @@ function msgs(k){return`<div data-msgs="${k}">${msgLines(k)}</div>`}
 function stepper(act,id,val,min,max,stepv=5){return`<span class="stepper"><button class="mini" data-act="${act}" data-id="${id}" data-d="-${stepv}" ${val-stepv<min?'disabled':''} aria-label="Lower">−</button><input type="number" inputmode="numeric" data-num="${act}" data-id="${id}" value="${val}" min="${min}" max="${max}" aria-label="Value"><button class="mini" data-act="${act}" data-id="${id}" data-d="${stepv}" ${val+stepv>max?'disabled':''} aria-label="Raise">+</button></span>`}
 // Point buy steps straight over Steps 1 to 3.
 function nextStep(d){let i=step+d;while(pointBuy()&&i>0&&i<4)i+=d;return i}
-function foot(){const pi=nextStep(-1),ni=nextStep(1),p=STEPS[pi],n=STEPS[ni];return`<div class="foot noprint">${p?`${onSheet()?'<div class="row">':''}<button class="btn ghost" data-act="go" data-i="${pi}">← ${p[1]}</button>${onSheet()?'<button class="btn ghost" data-act="go" data-i="0">← Go to Start</button></div>':''}`:'<span></span>'}${n?`<button class="btn pri" data-act="go" data-i="${ni}">${n[1]} →</button>`:''}</div>`}
+function foot(){const pi=nextStep(-1),ni=nextStep(1),p=STEPS[pi],n=STEPS[ni];return`<div class="foot noprint">${p?`${onSheet()?'<div class="row">':''}<button class="btn line" data-act="go" data-i="${pi}">← ${p[1]}</button>${onSheet()?'<button class="btn line" data-act="go" data-i="0">← Go to Start</button></div>':''}`:'<span></span>'}${n?`<button class="btn pri" data-act="go" data-i="${ni}">${n[1]} →</button>`:''}</div>`}
 // Marks a text box as pick-or-type; dl() writes the list it offers.
 const pickFrom=id=>`role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" data-list="${id}"`;
 const dl=(id,arr)=>`<datalist id="${id}">${arr.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
@@ -466,7 +471,7 @@ function rollBtn(k){return`<button class="btn ghost" data-act="roll" data-k="${k
 const V={};
 function savedList(){
   const list=Object.values(lib.chars).sort((a,b)=>b.updated-a.updated);
-  return list.length?`<table class="stack"><thead><tr><th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span>${c.id===C.id?' <button class="pill golink" data-act="go" data-i="'+(STEPS.length-1)+'" title="Go to the character sheet" aria-label="Open now. Go to the character sheet">sheet →</button>':''}</td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="row acts">${c.id!==C.id?`<button class="btn ghost" data-act="open" data-id="${c.id}">Open</button>`:''}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
+  return list.length?`<table class="stack"><thead><tr><th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span>${c.id===C.id?' <button class="pill golink" data-act="go" data-i="'+(STEPS.length-1)+'" title="Go to the Dossier" aria-label="Open now. Go to the Dossier">Dossier →</button>':''}</td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="row acts">${c.id!==C.id?`<button class="btn ghost" data-act="open" data-id="${c.id}">Open</button>`:''}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
 }
 // Keeps the Start screen's saved list in step with what is being typed above it.
 function drawSaved(){const el=$('#saved');if(el)el.innerHTML=savedList()}
@@ -646,17 +651,19 @@ V.final=()=>H('Final touches','Almost done')+lede('Look back over your backgroun
   <label class="f"><span>Look and morph details</span><textarea id="f-look" data-bind="look">${esc(C.look)}</textarea></label>
   <label class="f"><span>Quirks, mannerisms, catchphrases</span><textarea id="f-quirks" data-bind="quirks">${esc(C.quirks)}</textarea></label>
   <label class="f"><span>History</span><textarea id="f-hist" data-bind="history" style="min-height:140px">${esc(C.history)}</textarea></label>${msgs('final')}</div>`+foot();
+const specsOf=s=>C.specs.filter(p=>p.skill===s.id&&p.name).map(p=>p.name);
+const egoTraitList=()=>C.egoTraits.map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':''));
+const morphTraitList=m=>[m['Morph Traits'],...C.morphTraits.map(t=>t.name+(t.level>1?' '+t.level:'')+(t.note?' ('+t.note+')':''))].filter(Boolean);
 V.sheet=()=>{
-  const d=derived(),m=morph(),I=issues(),all=Object.entries(I);
+  const d=derived(),m=morph(),I=issues();
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
-  const specs=s=>C.specs.filter(p=>p.skill===s.id&&p.name).map(p=>p.name);
-  const egoTr=C.egoTraits.map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':'')).concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
-  return (all.length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${all.map(([k,a])=>a.map(t=>`<li><a href="#" data-act="go" data-i="${STEPS.findIndex(s=>s[0]===k)}" style="color:inherit">${esc(t)}</a></li>`).join('')).join('')}</ul></div>`:'')+
+  const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
+  return (Object.keys(I).length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${issueLinks(I)}</ul></div>`:'')+
   `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
-  ${m?`<p style="margin:4px 0;font-size:15px"><b>Movement:</b> ${esc(m['Movement Rate']||'—')}<br><b>Ware:</b> ${esc(m.Ware||'—')}<br><b>Morph traits:</b> ${esc([m['Morph Traits'],...C.morphTraits.map(t=>t.name+(t.level>1?' '+t.level:'')+(t.note?' ('+t.note+')':''))].filter(Boolean).join(', ')||'—')}${m.Notes?'<br><b>Notes:</b> '+esc(m.Notes):''}</p>`:''}</section>
+  ${m?`<p style="margin:4px 0;font-size:15px"><b>Movement:</b> ${esc(m['Movement Rate']||'—')}<br><b>Ware:</b> ${esc(m.Ware||'—')}<br><b>Morph traits:</b> ${esc(morphTraitList(m).join(', ')||'—')}${m.Notes?'<br><b>Notes:</b> '+esc(m.Notes):''}</p>`:''}</section>
   <section class="skills"><h4>Skills</h4><div class="sl">${sk.map(s=>`<div><span>${esc(label(s))}${specs(s).length?' <span class="note">('+esc(specs(s).join(', '))+')</span>':''}</span><b>${total(s)}${s.name==='Fray'?' <span class="note">/ '+ranged(s)+' vs ranged</span>':''}</b></div>`).join('')}</div></section>
   <div class="sg"><section><h4>Rep</h4><div class="sl">${REPS.filter(([k])=>+C.rep[k]).map(([k,n])=>`<div><span>${n}</span><b>${C.rep[k]}</b></div>`).join('')||'<p class="note">None</p>'}</div></section>
   <section><h4>Languages</h4><p>${esc(C.languages.filter(Boolean).join(', ')||'—')}</p></section></div>
@@ -666,13 +673,13 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.1.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
 function exportBtns(){
   const files=!INCLAUDE||downloads;
-  return `<div class="exports">${INCLAUDE?'':'<button class="btn pri" data-act="print">Print sheet</button>'}${files?`<button class="btn" data-act="dlsheet">Download sheet</button><button class="btn" data-act="dlcode">Save character file</button>`:''}<button class="btn" data-act="copycode">Copy character code</button><button class="btn" data-act="copytext">Copy as text</button></div>`;
+  return `<div class="exports">${INCLAUDE?'':'<button class="btn line" data-act="print">Print Dossier</button>'}${files?`<button class="btn line" data-act="dlpdf">Download PDF sheet</button><span class="note" id="dlpdf-msg" role="status"></span><button class="btn line" data-act="dlsheet">Download Dossier HTML</button><button class="btn line" data-act="dlcode">Save character file</button>`:''}<button class="btn line" data-act="copycode">Copy character code</button><button class="btn line" data-act="copytext">Copy as text</button></div>`;
 }
 function layout(){
   const sh=onSheet(),m=sideMode(),app=$('#app'),side=$('#side');
@@ -695,8 +702,8 @@ function renderSide(){
   <div class="more"><div class="cpl">${Object.entries(cb.r).filter(([,v])=>v).map(([k,v])=>`<span>${k}</span><span>${v>0?v:'+'+(-v)}</span>`).join('')}</div>
   <div class="pools">${['Insight','Moxie','Vigor','Flex'].map(k=>`<div><b>${d.pools[k]}</b>${k}</div>`).join('')}</div>
   <div class="note">${n?`${n} thing${n>1?'s':''} to sort out`:'All rules satisfied'}</div>
-  ${n?`<ul class="issues">${Object.values(I).flat().slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
-  ${saved?'<p class="note" style="font-size:12px">Saved on this device.</p>':'<p class="issues" style="padding:0">This browser isn’t saving characters. Use Copy character code on the character sheet to keep this one.</p>'}</div>`;
+  ${n?`<ul class="issues">${issueLinks(I)}</ul>`:''}
+  ${saved?'<p class="note" style="font-size:12px">Saved on this device.</p>':'<p class="issues" style="padding:0">This browser isn’t saving characters. Use Copy character code on the Dossier page to keep this one.</p>'}</div>`;
 }
 function renderNav(){
   const I=issues();
@@ -763,6 +770,7 @@ document.addEventListener('click',async e=>{
     case 'copycode':return copy(JSON.stringify(C),b,'Copied');
     case 'copytext':return copy($('#sheet').innerText,b,'Copied');
     case 'dlsheet':return dlSheet();
+    case 'dlpdf':return dlPdf(b);
     case 'dlzip':return dlZip(b);
     case 'dlblank':return dlBlank(b);
     case 'print':window.print();return;
@@ -807,7 +815,7 @@ function showDlg(html){closeDlg();dlg=document.createElement('div');dlg.classNam
 function closeDlg(){dlg?.remove();dlg=null}
 function confirmDlg(t,fn){showDlg(`<p>${t}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-ok">Delete</button></div>`);$('#dlg-ok').onclick=()=>{closeDlg();fn()}}
 function showText(t){showDlg(`<p>Copy this text:</p><textarea id="dlg-txt" style="min-height:200px">${esc(t)}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="closedlg">Done</button></div>`);$('#dlg-txt').select()}
-function importDlg(){showDlg(`<h3>Import a character</h3><p class="note">Paste a character code copied from this app’s sheet page, or open a saved character file.</p><input type="file" id="dlg-file" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="dlg-imp" style="min-height:160px"></textarea><p id="dlg-err" class="note" style="color:var(--acc)"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-go">Import</button></div>`);
+function importDlg(){showDlg(`<h3>Import a character</h3><p class="note">Paste a character code copied from this app’s Dossier page, or open a saved character file.</p><input type="file" id="dlg-file" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="dlg-imp" style="min-height:160px"></textarea><p id="dlg-err" class="note" style="color:var(--acc)"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-go">Import</button></div>`);
   $('#dlg-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#dlg-imp').value=await f.text()};
   $('#dlg-go').onclick=()=>{try{const c=JSON.parse($('#dlg-imp').value);if(!c||typeof c!=='object'||!c.apt)throw 0;const n=clean(c);n.id=uid();delete n.resleeve;C=n;closeDlg();step=STEPS.length-1;render()}catch(e){$('#dlg-err').textContent='That doesn’t look like a character code.'}}}
 async function dlSheet(){
@@ -836,6 +844,164 @@ async function dlBlank(b){
   if(INCLAUDE&&!downloads){say('Downloading isn’t available in this view. Open the app from its web link.');return}
   b.disabled=true;say('');
   try{await saveFile(await sheetPdf(),SHEETPDF)}catch(e){say('Couldn’t get the sheet. Check your connection and try again.')}
+  b.disabled=false;
+}
+
+/* ---------- the filled-in PDF sheet ---------- */
+// Weapons and armor come from the gear packs, the morph's ware, and extra gear whose name matches a known item.
+function combatGear(){
+  const m=morph(),all=D.gearPacks.flatMap(p=>[...p.items,...p.synthAlt]),plain=n=>n.replace('*','').trim();
+  const find=n=>all.find(i=>plain(i.name).toLowerCase()===n.trim().toLowerCase());
+  const own=[...gearPacks().flatMap(p=>p.items),...C.extraGear.map(g=>find(g.name)),...(m?.Ware||'').split(', ').map(find)].filter(Boolean);
+  const items=own.filter((i,n)=>own.findIndex(o=>o.name===i.name)===n),weapons=[],get=(t,re)=>(t.match(re)||[])[1]||'';
+  for(const i of items){
+    const dv=get(i.desc,/\bDV (\d+d\d+(?: \+ \d+)?)/),range=get(i.desc,/Range (\d+)/);
+    if(!dv||!(range||/Touch|Reach|concealable/.test(i.desc)))continue;
+    weapons.push({weapon:plain(i.name),skill:range?'Guns':'Melee',dv:dv+(/Armor-Piercing/.test(i.desc)?' AP':'')+(/Shock/.test(i.desc)?' Shock':''),mode:get(i.desc,/\b(S[AS](?:\/\w\w)*)/),range:range||(/Touch/.test(i.desc)?'Touch':/Reach/.test(i.desc)?'Reach':''),ammo:get(i.desc,/Ammo (\d+(?: \+ \d+)?)/)});
+  }
+  for(const a of(m?.Notes||'').matchAll(/([\w/]+ Attack) \(DV (\d+d\d+)/g))weapons.push({weapon:a[1],skill:/Swarm/.test(a[1])?'':'Melee',dv:a[2]});
+  // Only the best full suit counts, plus every "+" bonus. A synthmorph's frame is its suit, and an infomorph wears nothing.
+  let worn=null;const plus=[],av=t=>{const x=t.match(/(\+?)(\d+)\/\+?(\d+)/);return x&&{add:!!x[1],e:+x[2],k:+x[3]}};
+  const take=(name,t)=>{const x=av(t);if(!x)return;x.name=name;if(x.add)plus.push(x);else if(!worn||x.e+x.k>worn.e+worn.k)worn=x};
+  if(m&&!/Info/.test(m.type)){
+    const frame=(m.Notes||'').match(/(\w+ Frame) \((Armor [^)]+)\)/);
+    if(frame)take(frame[1],frame[2]);
+    for(const w of(m.Ware||'').matchAll(/([\w ]*Armor) (\([^)]+\))/g))take(w[1],w[2]);
+    for(const i of items)if(/\bAV /.test(i.desc)&&(!/Synth/.test(m.type)||av(i.desc).add))take(plain(i.name),i.desc);
+  }
+  const parts=[worn,...plus].filter(Boolean),sum=k=>parts.reduce((a,x)=>a+x[k],0);
+  return{weapons,armor:parts.length?{name:parts.map(x=>x.name).join(' + '),e:sum('e'),k:sum('k')}:null};
+}
+// Everything the app knows, keyed by the PDF's field names.
+function pdfValues(){
+  const v={},notes=[],d=derived(),m=morph(),mb=mpBreak(),psi=psiLvl(),yes=a=>a.filter(Boolean).join(', ');
+  Object.assign(v,{name:C.name,background:picked('background'),career:picked('career'),interest:picked('interest'),faction:C.faction,player:C.player,campaign:C.campaign,languages:yes(C.languages),ego_traits:yes(egoTraitList()),muse:C.muse,look:C.look,quirks:C.quirks,history:C.history});
+  C.motives.filter(x=>x.t||x.g).forEach((x,i)=>Object.assign(v,{[`motivation${i+1}_sign`]:x.t?x.s:'',[`motivation${i+1}`]:x.t,[`motivation${i+1}_goal`]:x.g}));
+  for(const k of APTS){const l=k.toLowerCase();v[l]=C.apt[k];v[l+'_check']=d.checks[k]}
+  Object.assign(v,{initiative:d.init,lucidity:d.luc,trauma_threshold:d.tt,insanity_rating:d.ir,ego_flex:d.egoFlex,mp_flex:d.mpFlex});
+  for(const k in d.pools)v['pool_'+k.toLowerCase()]=d.pools[k];
+  if(m)Object.assign(v,{morph:m.name,morph_type:m.type,morph_mp:mb.cost,durability:d.dur,wound_threshold:d.wt,death_rating:d.dr,movement:m['Movement Rate'],ware:yes([m.Ware,C.cyber&&'Cyberbrain, Access Jacks, Mnemonics, Puppet Sock (added)']),morph_traits:yes(morphTraitList(m)),morph_notes:[m.Notes,d.gearSrc.length&&'Pools include gear bonuses: '+d.gearSrc.join(', ')].filter(Boolean).join('. ')});
+  for(const[k]of REPS)if(+C.rep[k])v['rep_'+(k==='@'?'at':k)]=C.rep[k];
+  // Skills take their printed line, then a spare "Other" line, then the notes box.
+  const used={},room={exotic_skill:2,hardware:4,medicine:3,pilot:4,know:10,other:2},slot=k=>(used[k]=(used[k]||0)+1)<=(room[k]||1)&&(room[k]?k+used[k]:k);
+  const spare=[];
+  for(const s of[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)))){
+    const k=s.name.toLowerCase().replace(/ /g,'_'),spec=specsOf(s).join(', '),line={spec,total:total(s)};
+    let p=slot(k),t;
+    if(p)t=isKnow(s)?p:'skill_'+p;
+    else if((p=slot('other'))){t='skill_'+p;line.field=label(s).replace(': (choose)','');line.apt=aptOf(s)}
+    else{spare.push(`${label(s)}${spec?` (${spec})`:''} ${total(s)}`);continue}
+    if(isKnow(s)&&!line.field){v[t]=s.field;line.apt=aptOf(s)}
+    else if(room[k]&&!line.field){line.field=s.field;if(k==='exotic_skill')line.apt=aptOf(s)}
+    if(s.name==='Fray')v.skill_fray_ranged_total=ranged(s);
+    for(const x in line)v[t+'_'+x]=line[x];
+  }
+  if(spare.length)notes.push('More skills: '+spare.join(', '));
+  const gear=combatGear();
+  gear.weapons.slice(0,5).forEach((w,i)=>{for(const x in w)v[`weapon${i+1}_${x}`]=w[x]});
+  if(gear.weapons.length>5)notes.push('More weapons: '+gear.weapons.slice(5).map(w=>`${w.weapon} (${w.dv})`).join(', '));
+  if(gear.armor)Object.assign(v,{armor:gear.armor.name,armor_energy:gear.armor.e,armor_kinetic:gear.armor.k});
+  const synth=m&&/Synth/.test(m.type),list=(p,long)=>p.items.map(i=>i.name.replace('*','')+(synth&&i.name.includes('*')?' (swap for synth gear)':'')+(long?': '+i.desc:'')).join(long?' ':', ');
+  const packs=gearPacks(),info=C.infoPack&&packs.pop();
+  // The campaign pack is always first; each pack lists what its items do when there is room.
+  packs.forEach((p,i)=>{const k=i?'pack_career':'pack_campaign';v[k]=p.name;v[k+'_items']=[list(p,true),list(p)]});
+  v.extra_gear=[info&&info.name+': '+list(info),C.extraGear.map(g=>`${g.name||'(unnamed)'} (${{Min:'Minor',Mod:'Moderate',Maj:'Major'}[g.cx]})`).join(', ')].filter(Boolean).join('\n');
+  if(psi){
+    Object.assign(v,{sub_strain:C.strain,psi_level:psi,infection_rating:d.infection,infection_rating_p1:d.infection,sub_strain_trait:C.strainTrait});
+    const all=[...D.sleights.chi,...D.sleights.gamma],mine=[...new Set([C.freeSleight,...C.sleights])].map(n=>all.find(x=>x.name===n)),lines=[];
+    mine.forEach((x,i)=>{
+      if(!x)return;
+      const t=`sleight${i+1}_`;
+      if(i<12)Object.assign(v,{[t+'name']:x.name,[t+'type']:D.sleights.chi.includes(x)?'Chi':'Gamma',[t+'effects']:[x.desc,'See Additional Notes']});
+      if(i>=12||!pdfFit(x.desc,62,16,7,true).ok)lines.push(x.name+': '+x.desc);
+    });
+    if(lines.length)notes.push(...lines);
+  }
+  v.additional_notes=notes.join('\n');
+  return v;
+}
+// Helvetica's letter widths, space to tilde, in thousandths of the type size.
+const HELV='278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+const WIN1252='€\0‚ƒ„…†‡ˆ‰Š‹Œ\0Ž\0\0‘’“”•–—˜™š›œ\0žŸ';
+// One character as the PDF font's own code. Letters the font lacks lose their accent, or show as "?".
+function pdfCode(ch){
+  const c=ch.codePointAt(0);
+  if((c>=32&&c<127)||(c>=161&&c<256))return c;
+  if(ch==='−')return 150;
+  if(/\s/.test(ch))return 32;
+  const i=WIN1252.indexOf(ch);if(i>=0&&c)return 128+i;
+  const b=ch.normalize('NFD').codePointAt(0);return b>=32&&b<127?b:0;
+}
+const pdfCodes=t=>[...t.normalize('NFC')].map(c=>pdfCode(c)||63);
+const pdfWidth=t=>pdfCodes(t).reduce((a,c)=>a+(HELV[c-32]??HELV[String.fromCharCode(c).normalize('NFD').charCodeAt(0)-32]??1000),0)/1000;
+function pdfWrap(t,max){
+  const out=[];
+  for(const para of t.split(/\r?\n/)){
+    let line='';
+    for(let w of para.split(/\s+/)){
+      if(line&&pdfWidth(line+' '+w)<=max){line+=' '+w;continue}
+      if(line)out.push(line);
+      while(pdfWidth(w)>max){let n=w.length-1;while(n>1&&pdfWidth(w.slice(0,n))>max)n--;out.push(w.slice(0,n));w=w.slice(n)}
+      line=w;
+    }
+    out.push(line);
+  }
+  return out;
+}
+// Shrinks the type until the text fits its box. Past the smallest readable size it is cut short, and ok is false.
+function pdfFit(t,w,h,size,multi){
+  const min=Math.min(size,5),lead=1.16;
+  for(let s=size;s>=min;s-=.25){
+    if(multi){const lines=pdfWrap(t,(w-4)/s);if(lines.length*s*lead<=h-1.5)return{ok:true,s,lines}}
+    else if(pdfWidth(t)*s<=w-3)return{ok:true,s,lines:[t]};
+  }
+  const lines=multi?pdfWrap(t,(w-4)/min).slice(0,Math.max(1,Math.floor((h-1.5)/(min*lead)))):[t],i=lines.length-1;
+  while(lines[i]&&pdfWidth(lines[i]+'…')*min>w-4)lines[i]=lines[i].slice(0,-1);
+  lines[i]+='…';
+  return{ok:false,s:min,lines};
+}
+// Adds the values to the end of the blank sheet as a PDF update, so the sheet itself is untouched and stays fillable.
+function fillPdf(bytes,vals,title){
+  let src='';for(let i=0;i<bytes.length;i+=32768)src+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  const hex=(a,n)=>a.map(c=>c.toString(16).padStart(n,'0')).join(''),str=t=>`<feff${hex([...Array(t.length)].map((_,i)=>t.charCodeAt(i)),4)}>`;
+  const tail=src.slice(src.lastIndexOf('trailer')),prev=tail.match(/startxref\s+(\d+)/)[1];
+  let next=+tail.match(/\/Size (\d+)/)[1],out=src.endsWith('\n')?src:src+'\n';
+  const at={},cut=[],put=(n,body)=>{at[n]=out.length;out+=`${n} 0 obj\n${body}\nendobj\n`};
+  for(const[,num,body,name]of src.matchAll(/\n(\d+) 0 obj\n(<<[^\n]*\/FT \/Tx[^\n]*\/T \((\w+)\)[^\n]*>>)\nendobj/g)){
+    const raw=vals[name],picks=(Array.isArray(raw)?raw:[raw]).map(x=>String(x??'').trim());
+    if(!picks[0])continue;
+    const[x0,y0,x1,y1]=body.match(/\/Rect \[ ([^\]]+)\]/)[1].trim().split(' ').map(Number),w=x1-x0,h=y1-y0;
+    const size=+body.match(/\/Helv ([\d.]+) Tf/)[1],area=/\/Ff 4096/.test(body),multi=area||picks.length>1,mid=/\/Q 1/.test(body);
+    let text,f;
+    for(text of picks){if(!multi)text=text.replace(/\s+/g,' ');f=pdfFit(text,w,h,size,multi);if(f.ok)break}
+    if(!f.ok)cut.push(name);
+    const lead=f.s*1.16;let x=0,y=0;
+    const draw=f.lines.map((t,i)=>{
+      const nx=mid?(w-pdfWidth(t)*f.s)/2:2,ny=area?h-1-f.s*.93-i*lead:h/2-f.s*.3+(f.lines.length-1)*lead/2-i*lead;
+      const s=`${(nx-x).toFixed(2)} ${(ny-y).toFixed(2)} Td <${hex(pdfCodes(t),2)}> Tj`;x=nx;y=ny;return s;
+    }).join('\n');
+    const ap=`/Tx BMC\nq\n0 0 ${w.toFixed(2)} ${h.toFixed(2)} re W n\nBT\n/Helv ${f.s} Tf 0 g\n${draw}\nET\nQ\nEMC`,font=src.match(/\/Helv (\d+ 0 R)/)[1],n=next++;
+    put(n,`<< /BBox [ 0 0 ${w.toFixed(2)} ${h.toFixed(2)} ] /Resources << /Font << /Helv ${font} >> >> /Subtype /Form /Type /XObject /Length ${ap.length} >>\nstream\n${ap}\nendstream`);
+    let b=body.replace(/\/N \d+ 0 R/,`/N ${n} 0 R`).replace(/\/Helv [\d.]+ Tf/,`/Helv ${f.s} Tf`);
+    if(multi&&!area)b=b.replace('/FT /Tx','/FT /Tx /Ff 4096');
+    put(+num,b.replace(/ >>$/,()=>` /V ${str(text)} >>`));
+  }
+  const info=tail.match(/\/Info (\d+) 0 R/)[1],old=src.match(new RegExp(`\\n${info} 0 obj\\n(<<[^\\n]*>>)\\nendobj`));
+  if(old)put(+info,old[1].replace(/\/Title \([^)]*\)/,()=>`/Title ${str(title)}`));
+  const xref=out.length;
+  out+='xref\n'+Object.keys(at).map(n=>`${n} 1\n${String(at[n]).padStart(10,'0')} 00000 n \n`).join('')+tail.slice(0,tail.indexOf('startxref')).replace(/\/Size \d+/,`/Size ${next}`).replace('<<',`<< /Prev ${prev}`)+`startxref\n${xref}\n%%EOF\n`;
+  return{bytes:Uint8Array.from(out,c=>c.charCodeAt(0)),cut};
+}
+async function dlPdf(b){
+  const say=t=>{const e=$('#dlpdf-msg');if(e)e.textContent=t};
+  b.disabled=true;say('');
+  try{
+    const file=new Uint8Array(await(await sheetPdf()).arrayBuffer()),r=fillPdf(file,pdfValues(),(C.name||'Character')+' - Eclipse Phase');
+    await saveFile(new Blob([r.bytes],{type:'application/pdf'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.pdf');
+    const odd=[...JSON.stringify(C)].some(c=>!pdfCode(c))?'Some letters aren’t in the PDF’s font and print as question marks. ':'';
+    if(odd)say(odd);
+    if(r.cut.length)say(odd+`Too long to show in full on the PDF: ${r.cut.map(n=>n.replace(/_/g,' ')).join(', ')}. Click into the box in the PDF to read the rest.`);
+  }catch(e){say('Couldn’t make the PDF. Check your connection and try again.')}
   b.disabled=false;
 }
 function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>window.JSZip?ok(window.JSZip):no();s.onerror=no;document.head.append(s)})}
