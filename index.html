@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.2.2</title>
+<title>Ego Fabber - Core Rules Only - Version 1.2.3</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -58,6 +58,7 @@ input[type=text],input[type=number],select,textarea{font-size:16px;min-height:44
 textarea{min-height:90px}
 label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
 label.f>span{display:block;margin-bottom:4px;font-weight:600;color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -201,7 +202,7 @@ body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3
 </head>
 <body>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.2</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.3</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -217,8 +218,8 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.2";
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.2 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.2.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.3";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.3 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.3.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const SHEETPDF="EgoFabber Character Sheet V1.2.pdf";
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
@@ -229,7 +230,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 
-function blank(){return{id:uid(),name:'',player:'',campaign:'Firewall',mode:'package',background:'',career:'',interest:'',choice:{},faction:'',factionKnow:'',template:'',apt:{COG:0,INT:0,REF:0,SAV:0,SOM:0,WIL:0},skills:[],skillsSig:'',languages:[],flexBought:0,rep:{},egoTraits:[],specs:[],strain:'',strainTrait:'',freeSleight:'',sleights:[],morph:'',cyber:false,gmMP:6,morphTraits:[],extraGear:[],pack:'',infoPack:false,muse:'',motives:[{s:'+',t:'',g:''},{s:'+',t:'',g:''},{s:'+',t:'',g:''}],look:'',quirks:'',history:'',at:0,updated:Date.now()}}
+function blank(){return{id:uid(),name:'',player:'',gender:'',sex:'',age:'',campaign:'Firewall',mode:'package',background:'',career:'',interest:'',choice:{},faction:'',factionKnow:'',template:'',apt:{COG:0,INT:0,REF:0,SAV:0,SOM:0,WIL:0},skills:[],skillsSig:'',languages:[],flexBought:0,rep:{},egoTraits:[],specs:[],strain:'',strainTrait:'',freeSleight:'',sleights:[],morph:'',cyber:false,gmMP:6,morphTraits:[],extraGear:[],pack:'',infoPack:false,muse:'',motives:[{s:'+',t:'',g:''},{s:'+',t:'',g:''},{s:'+',t:'',g:''}],look:'',quirks:'',history:'',at:0,updated:Date.now()}}
 
 /* ---------- storage ---------- */
 function fixApt(c){if(!c.template&&APTS.every(k=>c.apt[k]===15))APTS.forEach(k=>c.apt[k]=0)}
@@ -248,7 +249,7 @@ function clean(c){
   const list=v=>Array.isArray(v)?v.filter(x=>x!=null):[],objs=v=>list(v).filter(x=>typeof x==='object');
   const known=(v,arr)=>arr.some(x=>x.name===v)?v:'',id=v=>/^[a-z0-9]+$/i.test(v)?String(v):uid();
   n.id=id(c.id);
-  for(const k of['name','player','factionKnow','strainTrait','muse','look','quirks','history','skillsSig'])n[k]=str(c[k]);
+  for(const k of['name','player','gender','sex','age','factionKnow','strainTrait','muse','look','quirks','history','skillsSig'])n[k]=str(c[k]);
   if(['Firewall','Criminal','Gatecrashing'].includes(c.campaign))n.campaign=c.campaign;
   if(c.mode==='point')n.mode='point';
   for(const[k,arr]of[['background',D.backgrounds],['career',D.careers],['interest',D.interests],['faction',D.factions],['template',D.templates],['morph',D.morphs],['strain',D.strains]])n[k]=known(c[k],arr);
@@ -480,6 +481,7 @@ V.start=()=>{
   `<div class="panel"><h3>This character</h3><div class="grid2">
   <label class="f"><span>Character name</span><input type="text" id="f-name" data-bind="name" value="${esc(C.name)}" placeholder="You can decide later"></label>
   <label class="f"><span>Player</span><input type="text" id="f-player" data-bind="player" value="${esc(C.player)}"></label></div>
+  <div class="grid3">${[['gender','Gender'],['sex','Sex'],['age','Age']].map(([k,l])=>`<label class="f"><span>${l}</span><input type="text" id="f-${k}" data-bind="${k}" value="${esc(C[k])}"></label>`).join('')}</div>
   <div class="startgo">
   <p class="note" style="margin:0 0 6px">Campaign type sets your first gear pack</p>
   <div class="seg" role="group">${['Firewall','Criminal','Gatecrashing'].map(c=>`<button data-act="set" data-k="campaign" data-v="${c}" class="${C.campaign===c?'on':''}">${c}</button>`).join('')}</div>
@@ -615,7 +617,7 @@ V.morph=()=>{
 const MORPHSTEP=STEPS.findIndex(s=>s[0]==='morph');
 function startResleeve(id){
   const c=clean(lib.chars[id]),b=blank();
-  for(const k of['morph','cyber','gmMP','morphTraits','extraGear','infoPack','look'])c[k]=b[k];
+  for(const k of['morph','cyber','gmMP','morphTraits','extraGear','infoPack','look','sex'])c[k]=b[k];
   c.id=uid();c.resleeve={from:id};C=c;step=MORPHSTEP;mtab='All';
 }
 // Leaving the page keeps the new sleeve if a morph was picked, and otherwise goes back to the old one.
@@ -636,7 +638,7 @@ V.resleeve=()=>{
   const o=lib.chars[C.resleeve.from],t=resleeveTests(),btns=`<button class="btn ghost" data-act="rscancel">Cancel</button><button class="btn pri" data-act="rsdone" ${C.morph?'':'disabled'}>Finish resleeve →</button>`,who=esc(C.name||'This character');
   return H('Resleeve','Same ego, new body')+lede(`${who} keeps the same skills, aptitudes, ego traits, rep and motivations. Pick the new body here. It saves as its own entry${o&&o.morph?`, and the ${esc(o.morph)} version stays as it is`:''}.`)+`<div class="foot noprint" style="margin:0 0 16px">${btns}</div>`+
   sleevePicker()+`
-  <div class="panel"><h3>Look of the new sleeve</h3><textarea id="f-look" data-bind="look" aria-label="Look of the new sleeve" placeholder="Optional">${esc(C.look)}</textarea></div>
+  <div class="panel"><h3>Look of the new sleeve</h3><label class="f"><span>Sex</span><input type="text" id="f-sex" data-bind="sex" value="${esc(C.sex)}" placeholder="Optional"></label><textarea id="f-look" data-bind="look" aria-label="Look of the new sleeve" placeholder="Optional">${esc(C.look)}</textarea></div>
   <div class="panel"><h3>Resleeving tests</h3>${C.morph?`<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div>Integration Test<b>${t.som}</b>roll this or under</div><div>Stress Test<b>${t.wil}</b>roll this or under</div></div>
   <p style="margin:10px 0 4px"><b>Integration:</b> ${t.somLine}. If you fail, take −10 on all actions for a day, plus a day for each superior failure.</p>
   <p style="margin:4px 0"><b>Stress:</b> ${t.wilLine}. Your GM sets the stress: usually SV 1d6, or SV 1d10/1 if you remember dying or lost more than 3 months.</p>
@@ -659,7 +661,7 @@ V.sheet=()=>{
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
   const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
   return (Object.keys(I).length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${issueLinks(I)}</ul></div>`:'')+
-  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}</div>
+  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
@@ -673,7 +675,7 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.2.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.3.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
@@ -875,7 +877,7 @@ function combatGear(){
 // Everything the app knows, keyed by the PDF's field names.
 function pdfValues(){
   const v={},notes=[],d=derived(),m=morph(),mb=mpBreak(),psi=psiLvl(),yes=a=>a.filter(Boolean).join(', ');
-  Object.assign(v,{name:C.name,background:picked('background'),career:picked('career'),interest:picked('interest'),faction:C.faction,player:C.player,campaign:C.campaign,languages:yes(C.languages),ego_traits:yes(egoTraitList()),muse:C.muse,look:C.look,quirks:C.quirks,history:C.history});
+  Object.assign(v,{name:C.name,background:picked('background'),career:picked('career'),interest:picked('interest'),faction:C.faction,player:C.player,gender:C.gender,sex:C.sex,age:C.age,campaign:C.campaign,languages:yes(C.languages),ego_traits:yes(egoTraitList()),muse:C.muse,look:C.look,quirks:C.quirks,history:C.history});
   C.motives.filter(x=>x.t||x.g).forEach((x,i)=>Object.assign(v,{[`motivation${i+1}_sign`]:x.t?x.s:'',[`motivation${i+1}`]:x.t,[`motivation${i+1}_goal`]:x.g}));
   for(const k of APTS){const l=k.toLowerCase();v[l]=C.apt[k];v[l+'_check']=d.checks[k]}
   Object.assign(v,{initiative:d.init,lucidity:d.luc,trauma_threshold:d.tt,insanity_rating:d.ir,ego_flex:d.egoFlex,mp_flex:d.mpFlex});
