@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.2.3</title>
+<title>Ego Fabber - Core Rules Only - Version 1.2.4</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* ---------- base ---------- */
 :root{color-scheme:light dark;--bg:light-dark(#e9ece7,#0c1110);--pan:light-dark(#fff,#151c1b);--pan2:light-dark(#f4f6f2,#1b2422);--ink:light-dark(#101513,#e4eae7);--mut:light-dark(#56625d,#97a49f);--line:light-dark(#d3d8d2,#29332f);--acc:light-dark(#d63b20,#ff6a4d);--acc2:light-dark(#fbe3dc,#3a1d17);--sup:light-dark(#0d5b5f,#62bdb9);--sup2:light-dark(#dcefee,#122d2d);--warn:light-dark(#a35d00,#f0b35a)}
@@ -58,6 +58,9 @@ input[type=text],input[type=number],select,textarea{font-size:16px;min-height:44
 textarea{min-height:90px}
 label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
 label.f>span{display:block;margin-bottom:4px;font-weight:600;color:var(--ink)}
+.who-in input[type=text]{height:44px;padding-block:0;font-size:22px;font-weight:700;color:light-dark(#000,#fff)}
+@media(max-width:640px){.grid3.who-in input[type=text]{font-size:18px}}
+.who-in ::placeholder{font-size:16px;font-weight:400;color:var(--mut);opacity:1}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 table{border-collapse:collapse;width:100%}
@@ -110,6 +113,7 @@ details.tr summary::-webkit-details-marker{display:none}
 /* ---------- sheet, start screen, pop-ups, print ---------- */
 .sheet{background:var(--pan);border:2px solid var(--ink);border-radius:14px;padding:22px;margin-top:10px}
 .sheet h2{font-size:38px}
+.sheet .slv{font-size:.6em;font-weight:600}.slv span{white-space:nowrap}
 .sheet .who{color:var(--mut);margin:4px 0 16px}
 .sheet section{margin-top:18px}
 .sheet h4{font:600 15px "Chakra Petch",system-ui,sans-serif;color:var(--acc);margin:0 0 6px;border-bottom:2px solid var(--ink);padding-bottom:3px}
@@ -138,9 +142,8 @@ input[data-list]{padding-right:36px;background-image:url("data:image/svg+xml,%3C
 @media print{#combo{display:none}}
 #saved .note b{color:var(--ink)}
 #saved td>b{font-size:1.35em;line-height:1.25;margin-right:.54em}
-#saved .acts{justify-content:flex-end;flex-wrap:nowrap}@media(max-width:640px){#saved .acts{flex-wrap:wrap}}
+#saved .row{justify-content:flex-end;flex-wrap:nowrap}#saved tr{scroll-margin:80px 0 150px}#saved .cur{outline:2px solid var(--acc);outline-offset:-1px;border-radius:12px}#saved .btn.line{border-color:var(--line)}#saved .hold{width:34px;padding:0}.grab{width:34px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mut);cursor:grab;touch-action:none}.held{background:var(--pan2)}.held .grab{cursor:grabbing;color:var(--ink)}#saved .first{min-width:122px;white-space:nowrap}@media(max-width:640px){#saved thead{display:none}#saved tr{display:block;position:relative;border-bottom:1px solid var(--line);padding:8px 0}#saved td{display:block;border:0;padding:3px 0}#saved tr:has(.hold){padding-left:38px}#saved .hold{position:absolute;left:-4px;top:4px}#saved .cur{outline-offset:5px;border-color:transparent}#saved .row{justify-content:flex-start;gap:8px;padding-bottom:4px}#saved .row .btn{padding:8px 12px}#saved .first{min-width:104px}}
 .startgo{display:grid;grid-template-columns:1fr auto;column-gap:16px}.startgo>.note,.startgo>.rest{grid-column:1/-1}.startgo>.seg{justify-self:start}
-.pill.golink{position:relative;white-space:nowrap;cursor:pointer;border-color:var(--acc);color:var(--acc)}.pill.golink::after{content:'';position:absolute;inset:-9px -6px}
 .btn.line{background:none;border-color:var(--acc);color:var(--acc)}
 @media(max-width:640px){.startgo{grid-template-columns:1fr}.startgo>.btn{order:1;margin-top:8px}}
 .dlh{font:600 16px "Chakra Petch",system-ui,sans-serif;margin:0 0 4px}.dlh+.note{margin-top:0}
@@ -170,6 +173,8 @@ input[data-list]{padding-right:36px;background-image:url("data:image/svg+xml,%3C
 .sideshut #main{padding-bottom:90px}
 }
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;z-index:20;padding:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;color:var(--mut);margin:10px 0}.over .drop{border-color:var(--sup);color:var(--ink)}
+@media(hover:none){.drop{display:none}}
 .dlg>div{background:var(--pan);border-radius:14px;padding:20px;max-width:560px;width:100%}
 @page{margin:9mm}
 @media print{
@@ -202,7 +207,7 @@ body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3
 </head>
 <body>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.3</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.4</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -218,8 +223,10 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.3";
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.3 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.3.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import character code\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.4";
+// What a saved character file or code holds. FORMAT goes up only when the structure of the data changes, so other apps can tell whether they can read it.
+const FORMAT=1,charFile=()=>JSON.stringify({format:FORMAT,app:(APPNAME.match(/\d+(\.\d+)+/)||[''])[0],...C});
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.4 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.4.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import characters\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const SHEETPDF="EgoFabber Character Sheet V1.2.pdf";
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
@@ -241,6 +248,8 @@ let saved=true; // false once the browser refuses to store anything
 function loadLib(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.chars&&typeof v.chars==='object'){for(const k in v.chars)if(!v.chars[k]||typeof v.chars[k]!=='object')delete v.chars[k];lib=v}}catch(e){}}
 function writeLib(){try{localStorage.setItem(KEY,JSON.stringify(lib));saved=true}catch(e){saved=false}}
 function saveLib(){if(saved)loadLib();C.updated=Date.now();C.at=step;lib.chars[C.id]=C;lib.current=C.id;writeLib()}
+// The saved list: characters newer than the last rearranging come first, newest on top, then the order the user dragged them into.
+function listed(){const o=Array.isArray(lib.order)?lib.order:[];return Object.values(lib.chars).reverse().sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 function dropChar(id){if(saved)loadLib();delete lib.chars[id];writeLib()}
 // Rebuilds a stored or imported character from known-good parts, so a damaged or tampered one can't break the app.
 function clean(c){
@@ -471,17 +480,17 @@ function rollBtn(k){return`<button class="btn ghost" data-act="roll" data-k="${k
 /* ---------- steps ---------- */
 const V={};
 function savedList(){
-  const list=Object.values(lib.chars).sort((a,b)=>b.updated-a.updated);
-  return list.length?`<table class="stack"><thead><tr><th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span>${c.id===C.id?' <button class="pill golink" data-act="go" data-i="'+(STEPS.length-1)+'" title="Go to the Dossier" aria-label="Open now. Go to the Dossier">Dossier →</button>':''}</td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="row acts">${c.id!==C.id?`<button class="btn ghost" data-act="open" data-id="${c.id}">Open</button>`:''}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
+  const list=listed(),many=list.length>1;
+  return list.length?`<table class="stack"><thead><tr>${many?'<th></th>':''}<th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr data-row="${c.id}"${c.id===C.id?' class="cur"':''}>${many?`<td class="hold"><button class="grab" title="Drag to reorder" aria-label="Move ${esc(c.name||'Unnamed')}. Drag, or press the up or down arrow key."><svg viewBox="0 0 10 16" width="12" height="19" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.5"/><circle cx="8" cy="2" r="1.5"/><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="2" cy="14" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg></button></td>`:''}<td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span></td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="acts"><div class="row">${c.id===C.id?`<button class="btn line first" data-act="go" data-i="${STEPS.length-1}" aria-label="Open now. Go to the Dossier">Dossier →</button>`:`<button class="btn ghost first" data-act="open" data-id="${c.id}">Open</button>`}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
 }
 // Keeps the Start screen's saved list in step with what is being typed above it.
 function drawSaved(){const el=$('#saved');if(el)el.innerHTML=savedList()}
 V.start=()=>{
   return H('Build a transhuman','Eclipse Phase Second Edition')+lede('This walks you through the book’s 13 steps one screen at a time. It keeps the math for you: your 20 Customization Points, your Morph Points and the skill cap of 80. Your character saves on this device as you go.')+
-  `<div class="panel"><h3>This character</h3><div class="grid2">
+  `<div class="panel"><h3>This character</h3><div class="grid2 who-in">
   <label class="f"><span>Character name</span><input type="text" id="f-name" data-bind="name" value="${esc(C.name)}" placeholder="You can decide later"></label>
   <label class="f"><span>Player</span><input type="text" id="f-player" data-bind="player" value="${esc(C.player)}"></label></div>
-  <div class="grid3">${[['gender','Gender'],['sex','Sex'],['age','Age']].map(([k,l])=>`<label class="f"><span>${l}</span><input type="text" id="f-${k}" data-bind="${k}" value="${esc(C[k])}"></label>`).join('')}</div>
+  <div class="grid3 who-in">${[['gender','Gender'],['sex','Sex'],['age','Age']].map(([k,l])=>`<label class="f"><span>${l}</span><input type="text" id="f-${k}" data-bind="${k}" value="${esc(C[k])}"></label>`).join('')}</div>
   <div class="startgo">
   <p class="note" style="margin:0 0 6px">Campaign type sets your first gear pack</p>
   <div class="seg" role="group">${['Firewall','Criminal','Gatecrashing'].map(c=>`<button data-act="set" data-k="campaign" data-v="${c}" class="${C.campaign===c?'on':''}">${c}</button>`).join('')}</div>
@@ -491,7 +500,7 @@ V.start=()=>{
   <div class="seg" role="group"><button data-act="set" data-k="mode" data-v="package" class="${pointBuy()?'':'on'}">Packages (book default)</button><button data-act="set" data-k="mode" data-v="point" class="${pointBuy()?'on':''}">Point buy</button></div>
   <p class="note">${pointBuy()?'Point buy skips Steps 1 to 3. You get 400 points for active skills and 250 for Know skills.':'Steps 1 to 3 each hand you a package of skills. You can move points around in Step 6.'}</p></div></div></div>
   <div class="panel"><h3>Saved on this tablet</h3><div id="saved"></div>
-  <div class="row" style="margin-top:12px"><button class="btn" data-act="new">New character</button><button class="btn ghost" data-act="import">Import character code</button></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="new">New character</button><button class="btn ghost" data-act="import">Import characters</button></div></div>
   <div class="panel"><h3>Downloads</h3><h4 class="dlh">Blank character sheet</h4><p class="note">A two-page PDF for Eclipse Phase Second Edition, laid out to match this app. Type into it or print it and fill it in by hand.</p><div class="row"><button class="btn" data-act="dlblank" id="dlblank">Download the blank sheet</button><span class="note" id="dlblank-msg" role="status"></span></div>
   <h4 class="dlh" style="margin-top:22px">Offline copy</h4><p class="note">Download this app as a zip file to keep or share. It holds one web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. <b>The downloaded file won’t run on iPads.</b></p><div class="row"><button class="btn" data-act="dlzip" id="dlzip">Download the offline app</button><span class="note" id="dlzip-msg"></span></div></div>`+foot();
 };
@@ -661,7 +670,7 @@ V.sheet=()=>{
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
   const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
   return (Object.keys(I).length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${issueLinks(I)}</ul></div>`:'')+
-  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}</div>
+  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}${m?`<span class="slv">&nbsp;· <span>${esc(m.name)}</span></span>`:''}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
@@ -675,7 +684,7 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.3.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.4.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
@@ -766,17 +775,17 @@ document.addEventListener('click',async e=>{
     case 'sidemode':sideSheet=ds.v;renderSide();$('#side [data-act=sidemode]').focus({preventScroll:true});return;
     case 'navtog':navOpen=!navOpen;layout();return;
     case 'new':if(!untouched(C))C=blank();step=0;render();$('#f-name').focus();return;
-    case 'open':C=clean(lib.chars[ds.id]);step=C.at;render();return;
+    case 'open':return pick(lib.chars[ds.id]);
     case 'del':return confirmDlg(`Delete ${esc(lib.chars[ds.id].name||'this character')}? This can’t be undone.`,()=>{dropChar(ds.id);if(C.id===ds.id)C=clean(Object.values(lib.chars)[0]);render(true)});
     case 'import':return importDlg();
-    case 'copycode':return copy(JSON.stringify(C),b,'Copied');
+    case 'copycode':return copy(charFile(),b,'Copied');
     case 'copytext':return copy($('#sheet').innerText,b,'Copied');
     case 'dlsheet':return dlSheet();
     case 'dlpdf':return dlPdf(b);
     case 'dlzip':return dlZip(b);
     case 'dlblank':return dlBlank(b);
     case 'print':window.print();return;
-    case 'dlcode':return saveFile(new Blob([JSON.stringify(C)],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
+    case 'dlcode':return saveFile(new Blob([charFile()],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
     case 'closedlg':closeDlg();return;
   }
   render(true);
@@ -814,12 +823,117 @@ document.addEventListener('change',e=>{
 });
 async function copy(text,b,ok){try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=ok;setTimeout(()=>b.textContent=o,1500)}catch(e){showText(text)}}
 function showDlg(html){closeDlg();dlg=document.createElement('div');dlg.className='dlg';dlg.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.append(dlg)}
-function closeDlg(){dlg?.remove();dlg=null}
+let settle=null; // answers an open question when its dialog goes away
+function closeDlg(v='skip'){dlg?.remove();dlg=null;const f=settle;settle=null;f?.(v)}
 function confirmDlg(t,fn){showDlg(`<p>${t}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-ok">Delete</button></div>`);$('#dlg-ok').onclick=()=>{closeDlg();fn()}}
 function showText(t){showDlg(`<p>Copy this text:</p><textarea id="dlg-txt" style="min-height:200px">${esc(t)}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="closedlg">Done</button></div>`);$('#dlg-txt').select()}
-function importDlg(){showDlg(`<h3>Import a character</h3><p class="note">Paste a character code copied from this app’s Dossier page, or open a saved character file.</p><input type="file" id="dlg-file" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="dlg-imp" style="min-height:160px"></textarea><p id="dlg-err" class="note" style="color:var(--acc)"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-go">Import</button></div>`);
-  $('#dlg-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#dlg-imp').value=await f.text()};
-  $('#dlg-go').onclick=()=>{try{const c=JSON.parse($('#dlg-imp').value);if(!c||typeof c!=='object'||!c.apt)throw 0;const n=clean(c);n.id=uid();delete n.resleeve;C=n;closeDlg();step=STEPS.length-1;render()}catch(e){$('#dlg-err').textContent='That doesn’t look like a character code.'}}}
+// Makes a saved character the open one without leaving the Start page. Its Dossier button is there to go on.
+function pick(c){C=clean(c);step=0;render(true);$('#saved .line')?.focus({preventScroll:true})}
+/* ---------- rearranging the saved list ---------- */
+function keepOrder(){const ids=[...document.querySelectorAll('#saved [data-row]')].map(r=>r.dataset.row);if(saved)loadLib();lib.order=ids;writeLib()}
+document.addEventListener('pointerdown',e=>{
+  const grip=e.target.closest('.grab');if(!grip||e.button)return;
+  e.preventDefault();grip.focus();
+  const row=grip.closest('tr');let y=e.clientY,on=true;
+  // The other rows step around the held one, which stays in the page so the browser keeps tracking the finger.
+  const shift=()=>{
+    const mid=r=>{const b=r.getBoundingClientRect();return b.top+b.height/2};
+    while(row.previousElementSibling&&y<mid(row.previousElementSibling))row.after(row.previousElementSibling);
+    while(row.nextElementSibling&&y>mid(row.nextElementSibling))row.before(row.nextElementSibling);
+  };
+  const tick=()=>{if(!on)return;const d=y<90?-9:y>innerHeight-130?9:0;if(d){scrollBy(0,d);shift()}requestAnimationFrame(tick)};
+  const move=ev=>{if(ev.pointerId===e.pointerId){y=ev.clientY;shift()}};
+  const end=ev=>{
+    if(ev.pointerId!==e.pointerId)return;
+    on=false;row.classList.remove('held');for(const[t,f]of[['pointermove',move],['pointerup',end],['pointercancel',end]])removeEventListener(t,f);
+    if(ev.type==='pointerup')keepOrder();else drawSaved();
+  };
+  row.classList.add('held');addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);requestAnimationFrame(tick);
+});
+document.addEventListener('keydown',e=>{
+  const grip=e.target.closest?.('.grab');if(!grip||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+  e.preventDefault();
+  const row=grip.closest('tr'),up=e.key==='ArrowUp',other=up?row.previousElementSibling:row.nextElementSibling;
+  if(other){if(up)row.after(other);else row.before(other);keepOrder();row.scrollIntoView({block:'nearest'})}
+});
+/* ---------- importing characters ---------- */
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+function importDlg(msg=''){
+  showDlg(`<h3>Import characters</h3><div class="drop">Drag character files here, or a whole folder of them</div><p class="note">Or open saved character files:</p><input type="file" id="dlg-file" accept=".json,application/json,text/plain" multiple aria-label="Open saved character files"><p class="note" style="margin-top:12px">Or paste a character code copied from the Dossier page:</p><textarea id="dlg-imp" aria-label="Character code" style="min-height:110px"></textarea><div id="dlg-err" class="note" style="color:var(--acc)" role="alert">${msg}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-act="closedlg">Cancel</button><button class="btn pri" id="dlg-go">Import</button></div>`);
+  $('#dlg-file').onchange=e=>importFiles([...e.target.files],[]);
+  $('#dlg-go').onclick=()=>importAll([{text:$('#dlg-imp').value,from:'That'}],false);
+  const box=dlg;
+  box.ondragover=e=>{if(hasFiles(e)){e.preventDefault();box.classList.add('over')}};
+  box.ondragleave=e=>{if(!box.contains(e.relatedTarget))box.classList.remove('over')};
+  box.ondrop=e=>{
+    if(!hasFiles(e))return;
+    e.preventDefault();box.classList.remove('over');
+    const items=[...e.dataTransfer.items].filter(i=>i.kind==='file').map(i=>({dir:i.webkitGetAsEntry?.(),file:i.getAsFile()})); // only readable right now, during the drop
+    importFiles(items.filter(i=>!i.dir?.isDirectory&&i.file).map(i=>i.file),items.filter(i=>i.dir?.isDirectory).map(i=>i.dir));
+  };
+}
+// Every .json file in a dropped folder, and in the folders inside it.
+async function filesIn(dir){
+  const out=[],reader=dir.createReader();
+  for(;;){
+    const some=await new Promise(ok=>reader.readEntries(ok,()=>ok([])));if(!some.length)return out; // comes in batches
+    for(const e of some){
+      if(e.isDirectory)out.push(...await filesIn(e));
+      else if(/\.json$/i.test(e.name)){const f=await new Promise(ok=>e.file(ok,()=>ok(null)));if(f&&f.size<5e6)out.push(f)}
+    }
+  }
+}
+const parsed=t=>{try{const c=JSON.parse(t);return c&&typeof c==='object'&&c.apt&&Array.isArray(c.skills)?c:null}catch(e){return null}};
+async function importFiles(files,dirs){
+  const read=f=>f.text().catch(()=>''),list=[];
+  for(const f of files)list.push({text:await read(f),from:f.name});
+  // Other files in a folder are skipped quietly, and so are older saves of the same character.
+  for(const d of dirs){
+    const best={};
+    for(const f of await filesIn(d)){const text=await read(f),c=parsed(text),at=+c?.updated||0;const id=c?.id||f.name;if(c&&!(best[id]?.at>=at))best[id]={text,from:f.name,at}}
+    const found=Object.values(best);list.push(...found);
+    if(!found.length)list.push({none:`No characters in the “${d.name}” folder.`});
+  }
+  if(list.length)return importAll(list,list.length>1||dirs.length>0);
+}
+// Everything but the save time and the page it was left on.
+const sameChar=(a,b)=>{const f=c=>JSON.stringify({...clean(c),id:0,updated:0,at:0});return f(a)===f(b)};
+// group: brought in together, so a character that hasn't changed is left alone instead of asked about.
+async function importAll(list,group){
+  const added=[],replaced=[],same=[],notes=[];let last=null;
+  for(const{text,from,none}of list){
+    if(none){notes.push(none);continue}
+    const raw=parsed(text);
+    if(!raw){notes.push(`${from} isn’t an Ego Fabber character${group||from!=='That'?' file':' code'}.`);continue}
+    if(+raw.format>FORMAT){notes.push(`${from} was made by a newer version of Ego Fabber than this one.`);continue}
+    const n=clean(raw),name=n.name||'Unnamed';delete n.resleeve;
+    if(saved)loadLib();
+    const old=lib.chars[n.id];
+    if(old){
+      const eq=sameChar(old,n);
+      if(eq&&group){same.push(name);continue}
+      const a=await askImport(old,n,eq);
+      if(a==='skip'){notes.push(`Didn’t import ${name}.`);continue}
+      if(a==='both')n.id=uid();
+    }
+    if(saved)loadLib();
+    (lib.chars[n.id]?replaced:added).push(name);lib.chars[n.id]=n;writeLib();last=n;
+    if(C.id===n.id)C=clean(n);
+  }
+  if(!group&&last){closeDlg();pick(last);$('#saved .line')?.closest('tr').scrollIntoView({block:'nearest'});return}
+  const say=[['Added',added],['Replaced',replaced],['No change:',same]].filter(([,a])=>a.length).map(([w,a])=>`${w} ${a.join(', ')}.`).concat(notes).map(t=>`<p>${esc(t)}</p>`).join('');
+  if(!group){if(!$('#dlg-err'))importDlg();$('#dlg-err').innerHTML=say;return}
+  if(added.length+replaced.length){step=0;render()}
+  showDlg(`<h3>Import characters</h3>${say}<div class="row" style="justify-content:flex-end"><button class="btn" data-act="closedlg">OK</button></div>`);
+}
+function askImport(old,n,eq){
+  const row=(t,c)=>`<p><b>${t}:</b> ${esc(c.morph||'no morph')}<span class="note"> · saved ${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</span></p>`;
+  return new Promise(ok=>{
+    showDlg(`<h3>You already have ${esc(n.name||'this character')}</h3>${row('Saved here',old)}${row('The file',n)}<p class="note">${eq?'They’re the same.':'They’re different. Replacing can’t be undone.'}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-v="skip">Don’t import</button><button class="btn" data-v="both">Keep both</button>${eq?'':'<button class="btn" data-v="replace">Replace</button>'}</div>`);
+    settle=ok;
+    dlg.querySelectorAll('[data-v]').forEach(b=>{b.onclick=()=>closeDlg(b.dataset.v)});
+  });
+}
 async function dlSheet(){
   const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(C.name||'Character')}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>${css.replace(/<\//g,'<\\/')}body{padding:20px;max-width:1000px;margin:auto}</style></head><body>${$('#sheet').outerHTML}<p class="credit">Eclipse Phase Second Edition © Posthuman Studios, CC BY-NC-SA 4.0. Unofficial fan tool.</p></body></html>`;
