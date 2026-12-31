@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.2.4</title>
+<title>Ego Fabber - Core Rules Only - Version 1.2.5</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -207,7 +207,7 @@ body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3
 </head>
 <body>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.4</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.5</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -223,10 +223,10 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.4";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.5";
 // What a saved character file or code holds. FORMAT goes up only when the structure of the data changes, so other apps can tell whether they can read it.
 const FORMAT=1,charFile=()=>JSON.stringify({format:FORMAT,app:(APPNAME.match(/\d+(\.\d+)+/)||[''])[0],...C});
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.4 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.4.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import characters\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.5 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.5.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import characters\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const SHEETPDF="EgoFabber Character Sheet.pdf"; // the version is printed in the sheet's footer, so the file name never changes
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
@@ -237,7 +237,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 
-function blank(){return{id:uid(),name:'',player:'',gender:'',sex:'',age:'',campaign:'Firewall',mode:'package',background:'',career:'',interest:'',choice:{},faction:'',factionKnow:'',template:'',apt:{COG:0,INT:0,REF:0,SAV:0,SOM:0,WIL:0},skills:[],skillsSig:'',languages:[],flexBought:0,rep:{},egoTraits:[],specs:[],strain:'',strainTrait:'',freeSleight:'',sleights:[],morph:'',cyber:false,gmMP:6,morphTraits:[],extraGear:[],pack:'',infoPack:false,muse:'',motives:[{s:'+',t:'',g:''},{s:'+',t:'',g:''},{s:'+',t:'',g:''}],look:'',quirks:'',history:'',at:0,updated:Date.now()}}
+function blank(){return{id:uid(),ego:'',fork:null,name:'',player:'',gender:'',sex:'',age:'',campaign:'Firewall',mode:'package',background:'',career:'',interest:'',choice:{},faction:'',factionKnow:'',template:'',apt:{COG:0,INT:0,REF:0,SAV:0,SOM:0,WIL:0},skills:[],skillsSig:'',languages:[],flexBought:0,rep:{},egoTraits:[],specs:[],strain:'',strainTrait:'',freeSleight:'',sleights:[],morph:'',cyber:false,gmMP:6,morphTraits:[],extraGear:[],pack:'',infoPack:false,muse:'',motives:[{s:'+',t:'',g:''},{s:'+',t:'',g:''},{s:'+',t:'',g:''}],look:'',quirks:'',history:'',at:0,updated:Date.now()}}
 
 /* ---------- storage ---------- */
 function fixApt(c){if(!c.template&&APTS.every(k=>c.apt[k]===15))APTS.forEach(k=>c.apt[k]=0)}
@@ -277,6 +277,9 @@ function clean(c){
   n.motives=n.motives.map((m,i)=>{const o=c.motives?.[i];return o?{s:o.s==='−'?'−':'+',t:str(o.t),g:str(o.g)}:m});
   if(+c.updated)n.updated=+c.updated;
   n.at=num(c.at,0,STEPS.length-1);
+  // ego: shared by every sleeve of one ego. fork.of: the ego this one was forked from.
+  n.ego=/^[a-z0-9]+$/i.test(c.ego)?String(c.ego):'';
+  if(c.fork?.of)n.fork={type:c.fork.type==='beta'?'beta':'alpha',of:str(c.fork.of),name:str(c.fork.name)};
   if(c.resleeve?.from)n.resleeve={from:str(c.resleeve.from)};
   fixApt(n);return n;
 }
@@ -290,7 +293,11 @@ const isKnow=s=>s.name==='Know';
 const traitDef=(cat,n)=>D.traits[cat].find(t=>t.name===n);
 const egoT=n=>C.egoTraits.find(t=>t.name===n);
 const traitLvl=n=>{const t=egoT(n);return t?t.level:0};
-const psiLvl=()=>traitLvl('Psi');
+// Beta forks: Active skills stop at 60, aptitude checks take −10, ego Flex is at most 1, and the Psi trait is gone.
+const beta=()=>C.fork?.type==='beta';
+const check=k=>Math.max(0,C.apt[k]*3-(beta()?10:0));
+const psiLvl=()=>beta()?0:traitLvl('Psi');
+const BETA='Active skills max 60, aptitude checks −10, ego Flex max 1, no Psi trait';
 // Point buy has no background, career or interest. Any picked earlier are kept, unused, in case the player switches back.
 const pointBuy=()=>C.mode==='point';
 const picked=(k,c=C)=>c.mode==='point'?'':c[k];
@@ -306,9 +313,9 @@ const ALWAYS=['Fray','Perceive'];
 function ensureAlways(){for(const n of ALWAYS)if(!C.skills.some(s=>s.name===n))C.skills.push({id:uid(),name:n,field:null,pts:0})}
 const ranged=s=>Math.floor(total(s)/2);
 function base(s){const a=C.apt[aptOf(s)]||0;return(s.name==='Fray'||s.name==='Perceive')?a*2:a}
-function total(s){return(s.pts||0)+base(s)}
+function total(s){const t=(s.pts||0)+base(s);return beta()&&!isKnow(s)?Math.min(60,t):t}
 const label=s=>s.name+(FIELDSK.includes(s.name)?': '+(s.field||'(choose)'):'');
-function cap(s){return(traitLvl('Expert Training')&&C.skills.filter(x=>x!==s&&total(x)>80).length===0)?90:80}
+function cap(s){return beta()&&!isKnow(s)?60:(traitLvl('Expert Training')&&C.skills.filter(x=>x!==s&&total(x)>80).length===0)?90:80}
 
 /* ---------- packages -> skills ---------- */
 function pkgSkills(){
@@ -413,12 +420,12 @@ function derived(){
   let luc=a.WIL*2+(egoT('Composure')?5:0)-5*traitLvl('Instability');
   const p={Insight:0,Moxie:0,Vigor:0,Flex:0};
   if(m)for(const k in p)p[k]+=m.pools?.[k]||0;
-  const egoFlex=1+C.flexBought;p.Flex+=egoFlex+mb.flex;
-  const sl=C.sleights.concat(C.freeSleight?[C.freeSleight]:[]);
+  const egoFlex=beta()?1:1+C.flexBought;p.Flex+=egoFlex+mb.flex;
+  const sl=beta()?[]:C.sleights.concat(C.freeSleight?[C.freeSleight]:[]);
   if(sl.includes('Charisma'))p.Moxie++;if(sl.includes('Qualia'))p.Insight++;if(sl.includes('Somatic Control'))p.Vigor++;
   const gearSrc=[];
   for(const pk of gearPacks())for(const it of pk.items){const mm=it.desc.match(/\+(\d) (Insight|Moxie|Vigor|Flex)/);if(mm){p[mm[2]]+=+mm[1];gearSrc.push(it.name.replace('*',''))}}
-  return{init:Math.floor((a.REF+a.INT)/5),checks:Object.fromEntries(APTS.map(k=>[k,a[k]*3])),luc,tt:Math.floor(luc/5),ir:luc*2,infection:psiLvl()*10,dur,wt:m?wt??'—':'',dr:m?(m.dr&&dur===m.dur?m.dr:dr):'',pools:p,egoFlex,mpFlex:mb.flex,gearSrc};
+  return{init:Math.floor((a.REF+a.INT)/5),checks:Object.fromEntries(APTS.map(k=>[k,check(k)])),luc,tt:Math.floor(luc/5),ir:luc*2,infection:psiLvl()*10,dur,wt:m?wt??'—':'',dr:m?(m.dr&&dur===m.dur?m.dr:dr):'',pools:p,egoFlex,mpFlex:mb.flex,gearSrc};
 }
 
 /* ---------- validation per step ---------- */
@@ -438,7 +445,7 @@ function issues(){
   if(!C.skills.length)add('skills','Your skill list is empty.');
   if(su.unspent)add('skills',`${su.unspent} skill points not assigned yet.`);
   let over90=0;
-  C.skills.forEach(s=>{const t=total(s);if(t>80)over90++;if(t>(traitLvl('Expert Training')?90:80))add('skills',`${label(s)} is ${t}; the maximum is ${traitLvl('Expert Training')?90:80}.`);if(FIELDSK.includes(s.name)&&!s.field)add('skills',`${s.name} needs a field.`);if(s.name==='Psi'&&!psiLvl())add('skills','Psi skill needs the Psi trait (Step 10).')});
+  C.skills.forEach(s=>{const t=total(s);if(t>80)over90++;if(t>(traitLvl('Expert Training')?90:80))add('skills',`${label(s)} is ${t}; the maximum is ${traitLvl('Expert Training')?90:80}.`);if(FIELDSK.includes(s.name)&&!s.field)add('skills',`${s.name} needs a field.`);if(s.name==='Psi'&&!psiLvl()&&!beta())add('skills','Psi skill needs the Psi trait (Step 10).')});
   if(traitLvl('Expert Training')&&over90>1)add('skills','Expert Training lets only one skill go above 80.');
   if(stalePkgs())add('skills','Your packages changed since this list was built.');
   if(C.languages.filter(Boolean).length<2)add('languages','Choose at least 2 languages.');
@@ -446,11 +453,11 @@ function issues(){
   REPS.forEach(([k,n])=>{if((+C.rep[k]||0)>80)add('rep',`${n} can't start above 80.`)});
   if(cb.left<0)add('custom',`You've spent ${-cb.left} CP more than you have.`);
   if(cb.neg>6)add('custom',`Only 6 CP of negative traits count. You have ${cb.neg}.`);
-  if(needPsi()&&!psiLvl())add('custom',`${picked('background')==='Lost'?'Lost background':'Async interest'} requires the Psi trait.`);
+  if(needPsi()&&!psiLvl()&&!beta())add('custom',`${picked('background')==='Lost'?'Lost background':'Async interest'} requires the Psi trait.`);
   if(psiLvl()){if(!C.strain)add('custom','Choose your Watts-MacLeod sub-strain.');else{if(!C.strainTrait)add('custom','Choose the negative trait your sub-strain gives.');if(!C.freeSleight)add('custom','Choose your free sleight.')}}
   if(C.sleights.length>10)add('custom','You can buy at most 10 sleights.');
-  if(psiLvl()<2&&C.sleights.some(n=>D.sleights.gamma.some(g=>g.name===n)))add('custom','Psi-gamma sleights need Psi Level 2.');
-  if(!psiLvl()&&C.sleights.length)add('custom','Sleights need the Psi trait.');
+  if(!beta()&&psiLvl()<2&&C.sleights.some(n=>D.sleights.gamma.some(g=>g.name===n)))add('custom','Psi-gamma sleights need Psi Level 2.');
+  if(!beta()&&!psiLvl()&&C.sleights.length)add('custom','Sleights need the Psi trait.');
   const mb=mpBreak();
   if(!C.morph)add('morph','Pick a starting morph.');
   if(pointBuy()&&!C.pack)add('morph','Choose your second gear pack.');
@@ -529,7 +536,7 @@ V.aptitudes=()=>{
   const cb=cpBreak();
   return H('Aptitudes','Step 5')+lede('Pick a template, then shift points between aptitudes as you like. Each one must stay between 5 and 30. Points above the template’s total of 90 cost 1 CP each.')+
   `<div class="cards">${D.templates.map(t=>`<button class="card ${C.template===t.name?'on':''}" data-act="template" data-v="${esc(t.name)}"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small><span class="tag">${APTS.map(k=>k+' '+t.apt[k]).join(' · ')}</span></button>`).join('')}</div>
-  <div class="panel"><h3>Your aptitudes</h3><table><tbody>${APTS.map(k=>`<tr><td><b>${k}</b> <span class="note">${APTN[k]}</span></td><td class="num">${stepper('apt',k,C.apt[k],5,30)}</td><td class="note num">Check ${C.apt[k]*3}</td></tr>`).join('')}</tbody></table>
+  <div class="panel"><h3>Your aptitudes</h3><table><tbody>${APTS.map(k=>`<tr><td><b>${k}</b> <span class="note">${APTN[k]}</span></td><td class="num">${stepper('apt',k,C.apt[k],5,30)}</td><td class="note num">Check ${check(k)}</td></tr>`).join('')}</tbody></table>
   <p>Total <b>${cb.aptSum}</b> of 90${cb.aptSum>90?` · <b style="color:var(--acc)">${cb.aptSum-90} CP</b>`:''}</p>${msgs('aptitudes')}</div>`+foot();
 };
 V.skills=()=>{
@@ -543,6 +550,7 @@ V.skills=()=>{
     return`<tr><td><b>${esc(s.name)}</b>${fieldIn}</td><td>${aptSel} <span class="note">+${base(s)}</span></td><td class="num">${stepper('pts',s.id,s.pts||0,0,Math.max(0,mx-base(s)),5)}</td><td class="num"><span class="tot ${t>mx?'over':''}">${t}</span>${s.name==='Fray'?`<br><span class="note">${ranged(s)} vs ranged</span>`:''}</td><td>${ALWAYS.includes(s.name)?'':`<button class="mini" data-act="rmskill" data-id="${s.id}" aria-label="Remove ${esc(label(s))}">×</button>`}</td></tr>`;
   }).join('');
   return H('Skills','Step 6')+lede((pointBuy()?'Add the skills you want and spend 400 active points and 250 Know points. Active points can also buy Know skills, but not the other way around.':'Your packages are added together here. Move points freely between skills, but points that came from Know skills can only go to other Know skills.')+' Each total is your points plus the linked aptitude (Fray and Perceive get aptitude × 2). Everyone has Fray and Perceive, even with no points in them. Fray is halved against ranged attacks. No total can go over 80. If you go past your points, the extra is bought with CP: 5 points per CP.')+
+  (beta()?'<div class="msg info">Beta fork: Active skill totals stop at 60.</div>':'')+
   (stalePkgs()?`<div class="msg info">Your packages or faction changed. <button class="btn" data-act="rebuild">Rebuild from packages</button> <span class="note">This replaces your edits on this screen.</span></div>`:'')+
   `<div class="row" style="margin-bottom:10px"><span class="pill">Active points <b>${su.act}</b> / ${su.p.active}</span><span class="pill">Know points <b>${su.kn}</b> / ${su.p.know}</span>${su.unspent?`<span class="pill" style="color:var(--warn)">${su.unspent} unassigned</span>`:''}${su.extra?`<span class="pill" style="color:var(--acc)">+${su.extra} extra = ${su.cp} CP</span>`:''}</div>
   <div class="panel scroll"><table class="skilltbl"><thead><tr><th>Skill</th><th>Aptitude</th><th class="num">Points</th><th class="num">Total</th><th></th></tr></thead><tbody>${rows}</tbody></table>
@@ -593,7 +601,7 @@ V.derived=()=>{
   const d=derived();
   return H('Derived stats','Step 11')+lede('These are worked out from what you’ve chosen, so there’s nothing to do here.')+
   `<div class="panel"><div class="kv">${[['Initiative',d.init,'(REF + INT) ÷ 5'],['Lucidity',d.luc,'WIL × 2'],['Trauma Threshold',d.tt,'LUC ÷ 5'],['Insanity Rating',d.ir,'LUC × 2'],...(psiLvl()?[['Infection Rating',d.infection,'Psi level × 10']]:[])].map(([k,v,f])=>`<div>${k}<b>${v}</b>${f}</div>`).join('')}</div>
-  <h3 style="margin-top:18px">Aptitude checks (aptitude × 3)</h3><div class="apts">${APTS.map(k=>`<div>${k}<b>${d.checks[k]}</b></div>`).join('')}</div>
+  <h3 style="margin-top:18px">Aptitude checks (aptitude × 3${beta()?', −10 for a beta fork':''})</h3><div class="apts">${APTS.map(k=>`<div>${k}<b>${d.checks[k]}</b></div>`).join('')}</div>
   <p class="note">Durability, Wound Threshold, Death Rating and pools come from your morph in the next step.</p></div>`+foot();
 };
 // The sleeve half of a character: used by Step 12 and by Resleeve.
@@ -627,7 +635,7 @@ const MORPHSTEP=STEPS.findIndex(s=>s[0]==='morph');
 function startResleeve(id){
   const c=clean(lib.chars[id]),b=blank();
   for(const k of['morph','cyber','gmMP','morphTraits','extraGear','infoPack','look','sex'])c[k]=b[k];
-  c.id=uid();c.resleeve={from:id};C=c;step=MORPHSTEP;mtab='All';
+  c.ego=c.ego||id;c.id=uid();c.resleeve={from:id};C=c;step=MORPHSTEP;mtab='All';
 }
 // Leaving the page keeps the new sleeve if a morph was picked, and otherwise goes back to the old one.
 function endResleeve(keep){
@@ -637,21 +645,45 @@ function endResleeve(keep){
   dropChar(C.id);
   C=clean(lib.chars[from]||Object.values(lib.chars)[0]);
 }
+// Fork: a second copy of the ego that runs beside the first. Chosen on the Resleeve page; '' goes back to resleeving.
+const forking=()=>!!C.fork&&C.ego===C.id;
+const plainName=n=>n.replace(/ \((Alpha |Beta )?Fork \d+\)$/,'');
+function setFork(type){
+  const s=lib.chars[C.resleeve.from]&&clean(lib.chars[C.resleeve.from]);if(!s)return;
+  const was=forking(),name=plainName(s.name.trim())||'Unnamed',ego=s.ego||s.id;
+  if(!type)Object.assign(C,{name:s.name,fork:s.fork,ego});
+  else{
+    // A copy of a beta fork is as limited as the beta it came from. Alphas and betas are numbered separately.
+    const kind=s.fork?.type==='beta'?'beta':type,tag=`${name} (${kind==='beta'?'Beta':'Alpha'} Fork `;
+    const n=Object.values(lib.chars).filter(x=>x.id!==C.id&&String(x.name||'').startsWith(tag)).map(x=>parseInt(x.name.slice(tag.length))||0);
+    Object.assign(C,{name:`${tag}${Math.max(0,...n)+1})`,ego:C.id,fork:{type:kind,of:ego,name:s.name||'Unnamed'}});
+  }
+  if(was!==forking())mtab=type?'Infomorph':'All';
+}
+// The forks made from this ego, each once, in its newest sleeve.
+function activeForks(){
+  const by={};
+  for(const x of Object.values(lib.chars))if(x.fork?.of&&x.fork.of===(C.ego||C.id)&&!x.resleeve){const k=x.ego||x.id;if(!by[k]||(x.updated||0)>(by[k].updated||0))by[k]=x}
+  return Object.values(by).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true}));
+}
 function resleeveTests(){
   const m=morph(),ad=10*traitLvl('Adaptability'),dis=10*traitLvl('Morphing Disorder');
   const ex=m?10*Math.max(+((m['Morph Traits']||'').match(/Exotic Morphology \(Level (\d)/)||[])[1]||0,...C.morphTraits.filter(t=>t.name==='Exotic Morphology').map(t=>t.level),0):0;
-  const line=(k,x)=>`${k} check ${C.apt[k]*3}${ad?` + ${ad} Adaptability`:''}${dis?` − ${dis} Morphing Disorder`:''}${x?` − ${x} Exotic Morphology`:''}`;
-  return{som:Math.max(0,C.apt.SOM*3+ad-dis-ex),wil:Math.max(0,C.apt.WIL*3+ad-dis),ex,somLine:line('SOM',ex),wilLine:line('WIL',0)};
+  const line=(k,x)=>`${k} check ${check(k)}${ad?` + ${ad} Adaptability`:''}${dis?` − ${dis} Morphing Disorder`:''}${x?` − ${x} Exotic Morphology`:''}`;
+  return{som:Math.max(0,check('SOM')+ad-dis-ex),wil:Math.max(0,check('WIL')+ad-dis),ex,somLine:line('SOM',ex),wilLine:line('WIL',0)};
 }
 V.resleeve=()=>{
-  const o=lib.chars[C.resleeve.from],t=resleeveTests(),btns=`<button class="btn ghost" data-act="rscancel">Cancel</button><button class="btn pri" data-act="rsdone" ${C.morph?'':'disabled'}>Finish resleeve →</button>`,who=esc(C.name||'This character');
-  return H('Resleeve','Same ego, new body')+lede(`${who} keeps the same skills, aptitudes, ego traits, rep and motivations. Pick the new body here. It saves as its own entry${o&&o.morph?`, and the ${esc(o.morph)} version stays as it is`:''}.`)+`<div class="foot noprint" style="margin:0 0 16px">${btns}</div>`+
+  const o=lib.chars[C.resleeve.from],t=resleeveTests(),fk=forking(),btns=`<button class="btn ghost" data-act="rscancel">Cancel</button><button class="btn pri" data-act="rsdone" ${C.morph?'':'disabled'}>Finish ${fk?'fork':'resleeve'} →</button>`,who=esc(o?.name||'This character'),ob=o?.fork?.type==='beta';
+  const seg=(act,opts,on)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" class="${v===on?'on':''}" aria-pressed="${v===on}">${l}</button>`).join('')}</div>`;
+  return H(fk?'Fork':'Resleeve',fk?'A second copy of the ego':'Same ego, new body')+`<div class="row noprint" style="margin-bottom:12px">${seg('rsfork',[['','Resleeve'],['alpha','Fork']],fk?'alpha':'')}</div>`+
+  (fk?lede(`<b>${esc(C.name)}</b> saves as its own entry, and ${who} stays as is. Pick what the fork runs on: a Digimorph unless you have something better, or a physical body.`)+
+  `<div class="panel"><h3>Kind of fork</h3>${ob?'':seg('rstype',[['alpha','Alpha'],['beta','Beta']],C.fork.type)}<p class="note" style="margin:8px 0 0">${ob?`${who} is a beta fork, so this copy is too: ${BETA}.`:C.fork.type==='beta'?`A cut-down copy: ${BETA}. Your GM may remove other ego traits too.`:'An exact copy: same skills, traits and memories.'}</p></div>`:lede(`${who} keeps the same skills, aptitudes, ego traits, rep and motivations. Pick the new body here. It saves as its own entry${o&&o.morph?`, and the ${esc(o.morph)} version stays as it is`:''}.`))+`<div class="foot noprint" style="margin:0 0 16px">${btns}</div>`+
   sleevePicker()+`
   <div class="panel"><h3>Look of the new sleeve</h3><label class="f"><span>Sex</span><input type="text" id="f-sex" data-bind="sex" value="${esc(C.sex)}" placeholder="Optional"></label><textarea id="f-look" data-bind="look" aria-label="Look of the new sleeve" placeholder="Optional">${esc(C.look)}</textarea></div>
-  <div class="panel"><h3>Resleeving tests</h3>${C.morph?`<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div>Integration Test<b>${t.som}</b>roll this or under</div><div>Stress Test<b>${t.wil}</b>roll this or under</div></div>
+  <div class="panel"><h3>${fk?'Fork tests':'Resleeving tests'}</h3>${C.morph?`<div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div>Integration Test<b>${t.som}</b>roll this or under</div><div>Stress Test<b>${t.wil}</b>roll this or under</div></div>
   <p style="margin:10px 0 4px"><b>Integration:</b> ${t.somLine}. If you fail, take −10 on all actions for a day, plus a day for each superior failure.</p>
-  <p style="margin:4px 0"><b>Stress:</b> ${t.wilLine}. Your GM sets the stress: usually SV 1d6, or SV 1d10/1 if you remember dying or lost more than 3 months.</p>
-  <ul class="note" style="margin:8px 0 0;padding-left:18px"><li>Only your ego’s Flex can be used on these tests.</li>${t.ex?'<li>Exotic Morphology doesn’t count in an uplift’s or infolife’s own original kind of morph.</li>':''}${egoT('Morph Familiarity')?'<li>Morph Familiarity: skip the Integration Test if this is a type you know.</li>':''}<li>Pool points you’ve already spent stay spent until you recharge.</li><li>For each extra resleeve in the same mission, GMs may give 1 less MP than last time.</li></ul>`:'<p class="note">Pick a morph to see the numbers to roll.</p>'}</div>
+  <p style="margin:4px 0"><b>Stress:</b> ${t.wilLine}. ${fk?'Your GM sets the stress. GMs can skip both tests for a minor fork.':'Your GM sets the stress: usually SV 1d6, or SV 1d10/1 if you remember dying or lost more than 3 months.'}</p>
+  <ul class="note" style="margin:8px 0 0;padding-left:18px"><li>Only your ego’s Flex can be used on these tests.</li>${t.ex?'<li>Exotic Morphology doesn’t count in an uplift’s or infolife’s own original kind of morph.</li>':''}${egoT('Morph Familiarity')?'<li>Morph Familiarity: skip the Integration Test if this is a type you know.</li>':''}${fk?'':'<li>Pool points you’ve already spent stay spent until you recharge.</li><li>For each extra resleeve in the same mission, GMs may give 1 less MP than last time.</li>'}</ul>`:'<p class="note">Pick a morph to see the numbers to roll.</p>'}</div>
   <div class="foot noprint">${btns}</div>`;
 };
 V.motives=()=>H('Motivations','Step 13')+lede('Choose 3 motivations, marked + if you support the cause or − if you oppose it. The first usually comes from your faction. They earn you Rez Points and help you cope with stress.')+
@@ -663,14 +695,14 @@ V.final=()=>H('Final touches','Almost done')+lede('Look back over your backgroun
   <label class="f"><span>Quirks, mannerisms, catchphrases</span><textarea id="f-quirks" data-bind="quirks">${esc(C.quirks)}</textarea></label>
   <label class="f"><span>History</span><textarea id="f-hist" data-bind="history" style="min-height:140px">${esc(C.history)}</textarea></label>${msgs('final')}</div>`+foot();
 const specsOf=s=>C.specs.filter(p=>p.skill===s.id&&p.name).map(p=>p.name);
-const egoTraitList=()=>C.egoTraits.map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':''));
+const egoTraitList=()=>C.egoTraits.filter(t=>!(beta()&&t.name==='Psi')).map(t=>t.name+(t.level>1||traitDef(t.neg?'egoNeg':'egoPos',t.name)?.cost.length>1?' '+t.level:'')+(t.note?' ('+t.note+')':''));
 const morphTraitList=m=>[m['Morph Traits'],...C.morphTraits.map(t=>t.name+(t.level>1?' '+t.level:'')+(t.note?' ('+t.note+')':''))].filter(Boolean);
 V.sheet=()=>{
   const d=derived(),m=morph(),I=issues();
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
-  const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait?[C.strainTrait+' (sub-strain)']:[]);
+  const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait&&!beta()?[C.strainTrait+' (sub-strain)']:[]);
   return (Object.keys(I).length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${issueLinks(I)}</ul></div>`:'')+
-  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}${m?`<span class="slv">&nbsp;· <span>${esc(m.name)}</span></span>`:''}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}</div>
+  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}${m?`<span class="slv">&nbsp;· <span>${esc(m.name)}</span></span>`:''}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}${C.fork?`<br>${beta()?'Beta':'Alpha'} fork of ${esc(C.fork.name)}${beta()?': '+BETA:''}`:''}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
@@ -684,7 +716,7 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.4.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.5.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
@@ -742,6 +774,8 @@ document.addEventListener('click',async e=>{
   switch(a){
     case 'go':endResleeve(true);step=+ds.i;render();return;
     case 'resleeve':startResleeve(ds.id);render();return;
+    case 'rsfork':setFork(ds.v);break;
+    case 'rstype':setFork(ds.v);break;
     case 'rscancel':endResleeve(false);step=0;render();return;
     case 'rsdone':endResleeve(true);step=STEPS.length-1;render();return;
     case 'set':C[ds.k]=ds.v;break;
@@ -914,7 +948,7 @@ async function importAll(list,group){
       if(eq&&group){same.push(name);continue}
       const a=await askImport(old,n,eq);
       if(a==='skip'){notes.push(`Didn’t import ${name}.`);continue}
-      if(a==='both')n.id=uid();
+      if(a==='both'){n.ego=n.ego||n.id;n.id=uid()}
     }
     if(saved)loadLib();
     (lib.chars[n.id]?replaced:added).push(name);lib.chars[n.id]=n;writeLib();last=n;
@@ -1034,6 +1068,11 @@ function pdfValues(){
     });
     if(lines.length)notes.push(...lines);
   }
+  // The sheet has three lines for forks; any others go in the notes box.
+  const forks=activeForks(),kind=x=>x.fork.type==='beta'?'Beta':'Alpha';
+  forks.slice(0,3).forEach((x,i)=>Object.assign(v,{[`fork${i+1}_name`]:x.name,[`fork${i+1}_type`]:kind(x),[`fork${i+1}_notes`]:x.morph}));
+  if(forks.length>3)notes.unshift('More forks: '+forks.slice(3).map(x=>`${x.name} (${kind(x)}${x.morph?', '+x.morph:''})`).join(', '));
+  if(C.fork)notes.unshift(`${kind(C)} fork of ${C.fork.name}${beta()?': '+BETA:''}.`);
   v.additional_notes=notes.join('\n');
   return v;
 }

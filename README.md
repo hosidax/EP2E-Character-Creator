@@ -1,4 +1,4 @@
-# Ego Fabber: Core Rules Only, Version 1.2.4
+# Ego Fabber: Core Rules Only, Version 1.2.5
 
 A step-by-step character creation app for **Eclipse Phase Second Edition**, built for tablets. It walks players through the book's 13 steps one screen at a time and handles the math: the 20 Customization Points, Morph Points, the skill cap of 80, and derived stats. At the end you get a Dossier of your finished character, and a filled-in PDF character sheet.
 
@@ -16,7 +16,7 @@ A step-by-step character creation app for **Eclipse Phase Second Edition**, buil
 
 ## Offline copy
 
-[Download the offline app](Ego%20Fabber%20-%20Core%20Rules%20Only%20-%20Version%201.2.4.zip). It holds a single web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. **The downloaded file won't run on iPads**, so iPad players should use the link above.
+[Download the offline app](Ego%20Fabber%20-%20Core%20Rules%20Only%20-%20Version%201.2.5.zip). It holds a single web page that runs with no internet, plus a read-me. It opens in Chrome on Android tablets and in any browser on a computer. **The downloaded file won't run on iPads**, so iPad players should use the link above.
 
 ## Blank character sheet
 
@@ -30,7 +30,7 @@ Past versions are archived under [Releases](https://github.com/hosidax/EgoFabber
 
 - `index.html`: the app
 - `data.json`: the rules data the app reads
-- `Ego Fabber - Core Rules Only - Version 1.2.4.zip`: the offline copy
+- `Ego Fabber - Core Rules Only - Version 1.2.5.zip`: the offline copy
 - `EgoFabber Character Sheet.pdf`: the blank fillable character sheet. Its version is printed in its footer, so the file name stays the same.
 
 ## Credits and license
