@@ -1090,7 +1090,9 @@ function fillPdf(bytes,vals,title){
     const raw=vals[name],picks=(Array.isArray(raw)?raw:[raw]).map(x=>String(x??'').trim());
     if(!picks[0])continue;
     const[x0,y0,x1,y1]=body.match(/\/Rect \[ ([^\]]+)\]/)[1].trim().split(' ').map(Number),w=x1-x0,h=y1-y0;
-    const[,face,pt,ink]=body.match(/\/DA \(\/(\w+) ([\d.]+) Tf ([^)]*)\)/),size=+pt,area=/\/Ff 4096/.test(body),multi=area||picks.length>1,mid=/\/Q 1/.test(body);
+    const[,face,pt,ink]=body.match(/\/DA \(\/(\w+) ([\d.]+) Tf ([^)]*)\)/),area=/\/Ff 4096/.test(body),multi=area||picks.length>1,mid=/\/Q 1/.test(body);
+    // Size 0 is the PDF's own Auto size: the viewer fits typed text to the box. Start where Acrobat would (12 pt for several lines, else from the box height) and keep the box on Auto.
+    const auto=+pt===0,size=auto?(area?12:Math.min(12,Math.floor(h/1.35))):+pt;
     let text,f;
     pdfBold=face==='HeBo';
     for(text of picks){if(!multi)text=text.replace(/\s+/g,' ');f=pdfFit(text,w,h,size,multi);if(f.ok)break}
@@ -1102,7 +1104,8 @@ function fillPdf(bytes,vals,title){
     }).join('\n');
     const ap=`/Tx BMC\nq\n0 0 ${w.toFixed(2)} ${h.toFixed(2)} re W n\nBT\n/${face} ${f.s} Tf ${ink}\n${draw}\nET\nQ\nEMC`,font=src.match(new RegExp(`/${face} (\\d+ 0 R)`))[1],n=next++;
     put(n,`<< /BBox [ 0 0 ${w.toFixed(2)} ${h.toFixed(2)} ] /Resources << /Font << /${face} ${font} >> >> /Subtype /Form /Type /XObject /Length ${ap.length} >>\nstream\n${ap}\nendstream`);
-    let b=body.replace(/\/N \d+ 0 R/,`/N ${n} 0 R`).replace(/(\/DA \(\/\w+) [\d.]+ Tf/,`$1 ${f.s} Tf`);
+    let b=body.replace(/\/N \d+ 0 R/,`/N ${n} 0 R`);
+    if(!auto)b=b.replace(/(\/DA \(\/\w+) [\d.]+ Tf/,`$1 ${f.s} Tf`);
     if(multi&&!area)b=b.replace('/FT /Tx','/FT /Tx /Ff 4096');
     put(+num,b.replace(/ >>$/,()=>` /V ${str(text)} >>`));
   }
