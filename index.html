@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego Fabber - Core Rules Only - Version 1.2.5</title>
+<title>Ego Fabber - Core Rules Only - Version 1.2.6</title>
 <meta name="claude:search" content="Ego Fabber is a step-by-step character creation app for the Eclipse Phase Second Edition tabletop RPG, sized for tablets. Players pick background, career, interest, faction, aptitudes, skills, traits, psi, morph and gear while the app does the math and enforces the creation rules. It ends in a finished character sheet. Similar to a guided character generator or digital character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -114,7 +114,7 @@ details.tr summary::-webkit-details-marker{display:none}
 .sheet{background:var(--pan);border:2px solid var(--ink);border-radius:14px;padding:22px;margin-top:10px}
 .sheet h2{font-size:38px}
 .sheet .slv{font-size:.6em;font-weight:600}.slv span{white-space:nowrap}
-.sheet .who{color:var(--mut);margin:4px 0 16px}
+.sheet .who{color:var(--mut);margin:4px 0 16px}.sheet .who b{color:light-dark(#000,#fff)}
 .sheet section{margin-top:18px}
 .sheet h4{font:600 15px "Chakra Petch",system-ui,sans-serif;color:var(--acc);margin:0 0 6px;border-bottom:2px solid var(--ink);padding-bottom:3px}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
@@ -207,7 +207,7 @@ body{padding:0!important;max-width:none!important;font-size:12px;line-height:1.3
 </head>
 <body>
 <div id="app">
-<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.5</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
+<nav id="nav" aria-label="Steps"><h1>Ego Fabber</h1><div class="sub">Core Rules Only · Version 1.2.6</div><button id="navtog" data-act="navtog" hidden></button><div id="navlist"></div></nav>
 <main id="main"><p id="loading">Loading the rules…</p></main>
 <aside id="side" aria-label="Budget"></aside>
 </div>
@@ -223,10 +223,10 @@ const STEPS=[['start','Start',''],['background','Background','1'],['career','Car
 const KEY='ep2cc.v1';
 const STANDALONE=!!document.getElementById('ep-data');
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.5";
+const APPNAME="Ego Fabber - Core Rules Only - Version 1.2.6";
 // What a saved character file or code holds. FORMAT goes up only when the structure of the data changes, so other apps can tell whether they can read it.
 const FORMAT=1,charFile=()=>JSON.stringify({format:FORMAT,app:(APPNAME.match(/\d+(\.\d+)+/)||[''])[0],...C});
-const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.5 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.5.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF sheet ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import characters\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
+const README="EGO FABBER - CORE RULES ONLY - VERSION 1.2.6 (offline copy)\n===========================================================\n\nA character builder for Eclipse Phase Second Edition.\n\nThis folder holds one file, \"Ego Fabber - Core Rules Only - Version 1.2.6.html\". It is the\nwhole app: the rules data and a blank character sheet are built in, and it needs no internet. (With a\nconnection it loads nicer fonts. Without one it uses the tablet's own fonts.)\n\nHOW TO OPEN IT\n\nAndroid tablet\n  1. Copy the .html file onto the tablet (email it to yourself, use Google\n     Drive, or plug in a USB cable).\n  2. In the Files app, tap the file and choose \"Open with Chrome\".\n  3. Optional: in Chrome's menu, tap \"Add to Home screen\" so it shows up\n     like an app.\n\niPad\n  Apple's Files app shows HTML files as a preview, and it won't run the app\n  that way. On an iPad, it's best to use the web link your GM gives you,\n  which opens in Safari. Your GM can also put this file on a free web host\n  (for example by dragging this folder onto app.netlify.com/drop) and send\n  everyone that link.\n\nLaptop or desktop\n  Double-click the file. It opens in your web browser.\n\nBLANK CHARACTER SHEET\n\n  On the Start screen, scroll to Downloads and tap \"Download the blank sheet\"\n  for a two-page PDF you can type into or print.\n\nSAVING YOUR CHARACTER\n\n  - Your character saves automatically in the browser on that tablet.\n  - On the \"Dossier\" screen, open the side panel (at the bottom on a\n    tablet, on the right on a computer):\n      Print Dossier .......... prints, or saves as a PDF from the print menu\n      Download PDF ..... fills in the two-page PDF character sheet\n      Download Dossier HTML .. saves a copy of the Dossier as a web page\n      Save character file .... saves a file you can load again later\n      Copy character code .... copies text you can paste in elsewhere\n  - To move a character to another device, use \"Save character file\" or\n    \"Copy character code\", then \"Import characters\" on the Start screen.\n  - If you clear your browser's data, characters saved only in the browser\n    are lost, so save a character file once you're done.\n\nCREDITS AND LICENSE\n\n  Rules text comes from Eclipse Phase Second Edition by Posthuman Studios,\n  from the free web edition at eclipsephase.github.io, used under the\n  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license\n  (creativecommons.org/licenses/by-nc-sa/4.0/). This is an unofficial fan\n  tool. You may share it with your group for free, but not sell it.\n";
 const SHEETPDF="EgoFabber Character Sheet.pdf"; // the version is printed in the sheet's footer, so the file name never changes
 const INCLAUDE=!STANDALONE&&!!window.claude; // the claude.ai frame blocks printing and plain downloads
 let navOpen=false,sideSheet='collapsed',sideMin=false,shownStep=-1;
@@ -245,7 +245,7 @@ function fixApt(c){if(!c.template&&APTS.every(k=>c.apt[k]===15))APTS.forEach(k=>
 function untouched(c){const k=x=>JSON.stringify({...x,id:0,at:0,updated:0,lastRoll:0});return k(c)===k(blank())}
 // Every save starts from what is stored now, so a second tab's characters are never overwritten.
 let saved=true; // false once the browser refuses to store anything
-function loadLib(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.chars&&typeof v.chars==='object'){for(const k in v.chars)if(!v.chars[k]||typeof v.chars[k]!=='object')delete v.chars[k];lib=v}}catch(e){}}
+function loadLib(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.chars&&typeof v.chars==='object'){for(const k in v.chars)if(!v.chars[k]||typeof v.chars[k]!=='object')delete v.chars[k];else unfork(v.chars[k]);lib=v}}catch(e){}}
 function writeLib(){try{localStorage.setItem(KEY,JSON.stringify(lib));saved=true}catch(e){saved=false}}
 function saveLib(){if(saved)loadLib();C.updated=Date.now();C.at=step;lib.chars[C.id]=C;lib.current=C.id;writeLib()}
 // The saved list: characters newer than the last rearranging come first, newest on top, then the order the user dragged them into.
@@ -254,6 +254,7 @@ function dropChar(id){if(saved)loadLib();delete lib.chars[id];writeLib()}
 // Rebuilds a stored or imported character from known-good parts, so a damaged or tampered one can't break the app.
 function clean(c){
   const n=blank();if(!c||typeof c!=='object')return n;
+  c=unfork({...c});
   const str=v=>typeof v==='string'||typeof v==='number'?String(v):'',num=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v)||0));
   const list=v=>Array.isArray(v)?v.filter(x=>x!=null):[],objs=v=>list(v).filter(x=>typeof x==='object');
   const known=(v,arr)=>arr.some(x=>x.name===v)?v:'',id=v=>/^[a-z0-9]+$/i.test(v)?String(v):uid();
@@ -279,9 +280,15 @@ function clean(c){
   n.at=num(c.at,0,STEPS.length-1);
   // ego: shared by every sleeve of one ego. fork.of: the ego this one was forked from.
   n.ego=/^[a-z0-9]+$/i.test(c.ego)?String(c.ego):'';
-  if(c.fork?.of)n.fork={type:c.fork.type==='beta'?'beta':'alpha',of:str(c.fork.of),name:str(c.fork.name)};
+  if(c.fork?.of)n.fork={type:c.fork.type==='beta'?'beta':'alpha',of:str(c.fork.of),name:str(c.fork.name),n:Math.max(0,Math.floor(+c.fork.n))||0};
   if(c.resleeve?.from)n.resleeve={from:str(c.resleeve.from)};
   fixApt(n);return n;
+}
+// 1.2.5 kept a fork's kind and number in its name, as in "Herman (Alpha Fork 1)". They're stored on their own now, so take them off the name.
+function unfork(c){
+  const m=c.fork?.of&&/^(.*) \((?:(Alpha|Beta) )?Fork (\d+)\)$/.exec(String(c.name||''));
+  if(m&&(!m[2]||m[2].toLowerCase()===(c.fork.type==='beta'?'beta':'alpha'))){c.fork={...c.fork,n:c.fork.n||+m[3]};c.name=m[1]==='Unnamed'?'':m[1]}
+  return c;
 }
 
 /* ---------- lookups ---------- */
@@ -295,6 +302,10 @@ const egoT=n=>C.egoTraits.find(t=>t.name===n);
 const traitLvl=n=>{const t=egoT(n);return t?t.level:0};
 // Beta forks: Active skills stop at 60, aptitude checks take −10, ego Flex is at most 1, and the Psi trait is gone.
 const beta=()=>C.fork?.type==='beta';
+// Shown beside the name: Prime for an original, else the kind of fork and its number.
+const forkTag=(c=C)=>c.fork?`${c.fork.type==='beta'?'Beta':'Alpha'} Fork ${c.fork.n||''}`.trim():'Prime';
+// Name and fork together, for places with room for only one label.
+const called=(c=C,none='Unnamed')=>(String(c.name||'').trim()||none)+(c.fork?` (${forkTag(c)})`:'');
 const check=k=>Math.max(0,C.apt[k]*3-(beta()?10:0));
 const psiLvl=()=>beta()?0:traitLvl('Psi');
 const BETA='Active skills max 60, aptitude checks −10, ego Flex max 1, no Psi trait';
@@ -488,7 +499,7 @@ function rollBtn(k){return`<button class="btn ghost" data-act="roll" data-k="${k
 const V={};
 function savedList(){
   const list=listed(),many=list.length>1;
-  return list.length?`<table class="stack"><thead><tr>${many?'<th></th>':''}<th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr data-row="${c.id}"${c.id===C.id?' class="cur"':''}>${many?`<td class="hold"><button class="grab" title="Drag to reorder" aria-label="Move ${esc(c.name||'Unnamed')}. Drag, or press the up or down arrow key."><svg viewBox="0 0 10 16" width="12" height="19" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.5"/><circle cx="8" cy="2" r="1.5"/><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="2" cy="14" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg></button></td>`:''}<td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span></td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="acts"><div class="row">${c.id===C.id?`<button class="btn line first" data-act="go" data-i="${STEPS.length-1}" aria-label="Open now. Go to the Dossier">Dossier →</button>`:`<button class="btn ghost first" data-act="open" data-id="${c.id}">Open</button>`}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
+  return list.length?`<table class="stack"><thead><tr>${many?'<th></th>':''}<th>Character</th><th>Updated</th><th></th></tr></thead><tbody>${list.map(c=>`<tr data-row="${c.id}"${c.id===C.id?' class="cur"':''}>${many?`<td class="hold"><button class="grab" title="Drag to reorder" aria-label="Move ${esc(called(c))}. Drag, or press the up or down arrow key."><svg viewBox="0 0 10 16" width="12" height="19" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.5"/><circle cx="8" cy="2" r="1.5"/><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="2" cy="14" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg></button></td>`:''}<td><b>${esc(c.name||'Unnamed')}</b> <span class="note">${[c.fork&&`<b>${forkTag(c)}</b>`,esc(picked('background',c)),esc(picked('career',c)),c.morph&&`<b>${esc(c.morph)}</b>`].filter(Boolean).join(' · ')}</span></td><td class="note">${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</td><td class="acts"><div class="row">${c.id===C.id?`<button class="btn line first" data-act="go" data-i="${STEPS.length-1}" aria-label="Open now. Go to the Dossier">Dossier →</button>`:`<button class="btn ghost first" data-act="open" data-id="${c.id}">Open</button>`}<button class="btn ghost" data-act="resleeve" data-id="${c.id}" ${c.morph?'':'disabled title="Pick a morph first"'}>Resleeve</button><button class="btn ghost" data-act="del" data-id="${c.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing saved yet.</p>';
 }
 // Keeps the Start screen's saved list in step with what is being typed above it.
 function drawSaved(){const el=$('#saved');if(el)el.innerHTML=savedList()}
@@ -647,16 +658,14 @@ function endResleeve(keep){
 }
 // Fork: a second copy of the ego that runs beside the first. Chosen on the Resleeve page; '' goes back to resleeving.
 const forking=()=>!!C.fork&&C.ego===C.id;
-const plainName=n=>n.replace(/ \((Alpha |Beta )?Fork \d+\)$/,'');
 function setFork(type){
   const s=lib.chars[C.resleeve.from]&&clean(lib.chars[C.resleeve.from]);if(!s)return;
-  const was=forking(),name=plainName(s.name.trim())||'Unnamed',ego=s.ego||s.id;
-  if(!type)Object.assign(C,{name:s.name,fork:s.fork,ego});
-  else{
-    // A copy of a beta fork is as limited as the beta it came from. Alphas and betas are numbered separately.
-    const kind=s.fork?.type==='beta'?'beta':type,tag=`${name} (${kind==='beta'?'Beta':'Alpha'} Fork `;
-    const n=Object.values(lib.chars).filter(x=>x.id!==C.id&&String(x.name||'').startsWith(tag)).map(x=>parseInt(x.name.slice(tag.length))||0);
-    Object.assign(C,{name:`${tag}${Math.max(0,...n)+1})`,ego:C.id,fork:{type:kind,of:ego,name:s.name||'Unnamed'}});
+  const was=forking(),ego=s.ego||s.id;
+  Object.assign(C,{name:s.name,fork:s.fork,ego});
+  if(type){
+    // A copy of a beta fork is as limited as the beta it came from. Alphas and betas are numbered separately, across forks of forks too.
+    const kind=s.fork?.type==='beta'?'beta':type,same=x=>x.id!==C.id&&x.fork?.type===kind&&(x.fork.of===ego||(s.name.trim()&&x.name===s.name));
+    Object.assign(C,{ego:C.id,fork:{type:kind,of:ego,name:called(s),n:Math.max(0,...Object.values(lib.chars).filter(same).map(x=>+x.fork.n||0))+1}});
   }
   if(was!==forking())mtab=type?'Infomorph':'All';
 }
@@ -664,7 +673,7 @@ function setFork(type){
 function activeForks(){
   const by={};
   for(const x of Object.values(lib.chars))if(x.fork?.of&&x.fork.of===(C.ego||C.id)&&!x.resleeve){const k=x.ego||x.id;if(!by[k]||(x.updated||0)>(by[k].updated||0))by[k]=x}
-  return Object.values(by).sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true}));
+  return Object.values(by).sort((a,b)=>forkTag(a).localeCompare(forkTag(b),undefined,{numeric:true}));
 }
 function resleeveTests(){
   const m=morph(),ad=10*traitLvl('Adaptability'),dis=10*traitLvl('Morphing Disorder');
@@ -673,10 +682,10 @@ function resleeveTests(){
   return{som:Math.max(0,check('SOM')+ad-dis-ex),wil:Math.max(0,check('WIL')+ad-dis),ex,somLine:line('SOM',ex),wilLine:line('WIL',0)};
 }
 V.resleeve=()=>{
-  const o=lib.chars[C.resleeve.from],t=resleeveTests(),fk=forking(),btns=`<button class="btn ghost" data-act="rscancel">Cancel</button><button class="btn pri" data-act="rsdone" ${C.morph?'':'disabled'}>Finish ${fk?'fork':'resleeve'} →</button>`,who=esc(o?.name||'This character'),ob=o?.fork?.type==='beta';
+  const o=lib.chars[C.resleeve.from],t=resleeveTests(),fk=forking(),btns=`<button class="btn ghost" data-act="rscancel">Cancel</button><button class="btn pri" data-act="rsdone" ${C.morph?'':'disabled'}>Finish ${fk?'fork':'resleeve'} →</button>`,who=esc(o?called(o,'This character'):'This character'),ob=o?.fork?.type==='beta';
   const seg=(act,opts,on)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" class="${v===on?'on':''}" aria-pressed="${v===on}">${l}</button>`).join('')}</div>`;
   return H(fk?'Fork':'Resleeve',fk?'A second copy of the ego':'Same ego, new body')+`<div class="row noprint" style="margin-bottom:12px">${seg('rsfork',[['','Resleeve'],['alpha','Fork']],fk?'alpha':'')}</div>`+
-  (fk?lede(`<b>${esc(C.name)}</b> saves as its own entry, and ${who} stays as is. Pick what the fork runs on: a Digimorph unless you have something better, or a physical body.`)+
+  (fk?lede(`<b>${esc(called())}</b> saves as its own entry, and ${who} stays as is. Pick what the fork runs on: a Digimorph unless you have something better, or a physical body.`)+
   `<div class="panel"><h3>Kind of fork</h3>${ob?'':seg('rstype',[['alpha','Alpha'],['beta','Beta']],C.fork.type)}<p class="note" style="margin:8px 0 0">${ob?`${who} is a beta fork, so this copy is too: ${BETA}.`:C.fork.type==='beta'?`A cut-down copy: ${BETA}. Your GM may remove other ego traits too.`:'An exact copy: same skills, traits and memories.'}</p></div>`:lede(`${who} keeps the same skills, aptitudes, ego traits, rep and motivations. Pick the new body here. It saves as its own entry${o&&o.morph?`, and the ${esc(o.morph)} version stays as it is`:''}.`))+`<div class="foot noprint" style="margin:0 0 16px">${btns}</div>`+
   sleevePicker()+`
   <div class="panel"><h3>Look of the new sleeve</h3><label class="f"><span>Sex</span><input type="text" id="f-sex" data-bind="sex" value="${esc(C.sex)}" placeholder="Optional"></label><textarea id="f-look" data-bind="look" aria-label="Look of the new sleeve" placeholder="Optional">${esc(C.look)}</textarea></div>
@@ -702,7 +711,7 @@ V.sheet=()=>{
   const sk=[...C.skills].sort((a,b)=>label(a).localeCompare(label(b)));
   const specs=specsOf,egoTr=egoTraitList().concat(C.strainTrait&&!beta()?[C.strainTrait+' (sub-strain)']:[]);
   return (Object.keys(I).length?`<div class="panel noprint" style="margin-top:0"><b>Still to sort out</b><ul class="issues">${issueLinks(I)}</ul></div>`:'')+
-  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}${m?`<span class="slv">&nbsp;· <span>${esc(m.name)}</span></span>`:''}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}${C.fork?`<br>${beta()?'Beta':'Alpha'} fork of ${esc(C.fork.name)}${beta()?': '+BETA:''}`:''}</div>
+  `<div class="sheet" id="sheet"><h2>${esc(C.name||'Unnamed')}${m?`<span class="slv">&nbsp;· <span>${esc(m.name)}</span></span>`:''}</h2><div class="who">${esc([C.player&&'Player: '+C.player,...(pointBuy()?['Point buy']:[C.background,C.career,C.interest]),C.faction||'No faction',C.campaign].filter(Boolean).join(' · '))}${C.gender||C.sex||C.age?'<br>'+esc([C.gender&&'Gender: '+C.gender,C.sex&&'Sex: '+C.sex,C.age&&'Age: '+C.age].filter(Boolean).join(' · ')):''}<br>Fork: <b>${forkTag()}</b>${C.fork?` of ${esc(C.fork.name)}${beta()?': '+BETA:''}`:''}</div>
   <div class="apts">${APTS.map(k=>`<div>${k} check<b>${d.checks[k]}</b>APT ${C.apt[k]}</div>`).join('')}</div>
   <section><h4>Morph: ${esc(m?m.name:'none')}${C.cyber?' with cyberbrain':''}</h4><div class="kv"><div>Insight<b>${d.pools.Insight}</b></div><div>Moxie<b>${d.pools.Moxie}</b></div><div>Vigor<b>${d.pools.Vigor}</b></div><div>Flex<b>${d.pools.Flex}</b></div><div>Durability<b>${d.dur}</b></div><div>Wound Thr.<b>${d.wt}</b></div><div>Death Rating<b>${d.dr}</b></div><div>Initiative<b>${d.init}</b></div><div>Lucidity<b>${d.luc}</b></div><div>Trauma Thr.<b>${d.tt}</b></div><div>Insanity<b>${d.ir}</b></div>${psiLvl()?`<div>Infection<b>${d.infection}</b></div>`:''}</div>
   <p class="note">Flex: ${d.egoFlex} ego${d.mpFlex?` + ${d.mpFlex} from unspent MP (resets on resleeve)`:''}${m&&m.pools.Flex?` + ${m.pools.Flex} morph`:''}${d.gearSrc.length?' · gear bonus: '+esc(d.gearSrc.join(', ')):''}</p>
@@ -716,13 +725,13 @@ V.sheet=()=>{
   <section><h4>Gear</h4><p style="font-size:15px">${gearPacks().map(p=>`<b>${esc(p.name)}:</b> ${esc(p.items.map(i=>i.name.replace('*','')).join(', '))}`).join('<br>')}${C.extraGear.length?'<br><b>Extra:</b> '+esc(C.extraGear.map(g=>g.name||'(unnamed)').join(', ')):''}<br><b>Muse:</b> ${esc(C.muse||'unnamed')}</p></section>
   ${C.look||C.quirks||C.history?`<section><h4>Notes</h4>${[C.look,C.quirks,C.history].filter(Boolean).map(t=>`<p class="notes" style="white-space:pre-wrap">${esc(t)}</p>`).join('')}</section>`:''}
   <p class="note">CP spent ${cpBreak().spent}/20 · MP spent ${mpBreak().spent}/${mpBreak().budget}</p></div>
-  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.5.</p>`+foot();
+  <p class="credit">Rules text from <i>Eclipse Phase Second Edition</i> by Posthuman Studios, used under the Creative Commons BY-NC-SA 4.0 license from the free web edition at eclipsephase.github.io. This is an unofficial, non-commercial fan tool. Ego Fabber, Core Rules Only, Version 1.2.6.</p>`+foot();
 };
 
 /* ---------- side panel & nav ---------- */
 function exportBtns(){
   const files=!INCLAUDE||downloads;
-  return `<div class="exports">${INCLAUDE?'':'<button class="btn line" data-act="print">Print Dossier</button>'}${files?`<button class="btn line" data-act="dlpdf">Download PDF sheet</button><span class="note" id="dlpdf-msg" role="status"></span><button class="btn line" data-act="dlsheet">Download Dossier HTML</button><button class="btn line" data-act="dlcode">Save character file</button>`:''}<button class="btn line" data-act="copycode">Copy character code</button><button class="btn line" data-act="copytext">Copy as text</button></div>`;
+  return `<div class="exports">${files?`<button class="btn line" data-act="dlpdf">Download PDF</button><span class="note" id="dlpdf-msg" role="status"></span>`:''}${INCLAUDE?'':'<button class="btn line" data-act="print">Print Dossier</button>'}${files?`<button class="btn line" data-act="dlsheet">Download Dossier HTML</button><button class="btn line" data-act="dlcode">Save character file</button>`:''}<button class="btn line" data-act="copycode">Copy character code</button><button class="btn line" data-act="copytext">Copy as text</button></div>`;
 }
 function layout(){
   const sh=onSheet(),m=sideMode(),app=$('#app'),side=$('#side');
@@ -740,7 +749,7 @@ function renderSide(){
   const cb=cpBreak(),mb=mpBreak(),su=skillUse(),d=derived(),I=issues();
   const meter=(n,v,max,sub)=>`<div class="meter ${v<0?'over':''}"><div class="top"><span>${n}</span><span><b>${v}</b> left</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,(max-v)/Math.max(1,max)*100))}%"></i></div>${sub?`<div class="note" style="font-size:12px">${sub}</div>`:''}</div>`;
   const n=Object.values(I).reduce((a,b)=>a+b.length,0);
-  $('#side').innerHTML=`<div class="sidetop"><h3>${esc(C.name||'New character')}</h3>${onSheet()?`<span class="sidebtns"><button class="btn ghost" data-act="sidemode" data-v="${mode==='less'?'more':'less'}">${mode==='less'?'More':'Less'}</button><button class="btn ghost" data-act="sidemode" data-v="collapsed" aria-expanded="true">Collapse</button></span>`:`<button class="btn ghost togg" data-act="side" style="min-height:36px;padding:4px 10px">${mode==='less'?'More':'Less'}</button>`}</div>${onSheet()?exportBtns():''}
+  $('#side').innerHTML=`<div class="sidetop"><h3>${esc(C.name||'New character')}${C.fork?`<span class="note" style="display:block">${forkTag()}</span>`:''}</h3>${onSheet()?`<span class="sidebtns"><button class="btn ghost" data-act="sidemode" data-v="${mode==='less'?'more':'less'}">${mode==='less'?'More':'Less'}</button><button class="btn ghost" data-act="sidemode" data-v="collapsed" aria-expanded="true">Collapse</button></span>`:`<button class="btn ghost togg" data-act="side" style="min-height:36px;padding:4px 10px">${mode==='less'?'More':'Less'}</button>`}</div>${onSheet()?exportBtns():''}
   <div class="sidegrid">${meter('Customization Points',cb.left,20)}${meter('Morph Points',mb.left,mb.budget,C.morph?esc(C.morph):'No morph yet')}${meter('Skill points',su.unspent,su.p.active+su.p.know,su.extra?`+${su.extra} bought with CP`:'unassigned')}</div>
   <div class="more"><div class="cpl">${Object.entries(cb.r).filter(([,v])=>v).map(([k,v])=>`<span>${k}</span><span>${v>0?v:'+'+(-v)}</span>`).join('')}</div>
   <div class="pools">${['Insight','Moxie','Vigor','Flex'].map(k=>`<div><b>${d.pools[k]}</b>${k}</div>`).join('')}</div>
@@ -810,7 +819,7 @@ document.addEventListener('click',async e=>{
     case 'navtog':navOpen=!navOpen;layout();return;
     case 'new':if(!untouched(C))C=blank();step=0;render();$('#f-name').focus();return;
     case 'open':return pick(lib.chars[ds.id]);
-    case 'del':return confirmDlg(`Delete ${esc(lib.chars[ds.id].name||'this character')}? This can’t be undone.`,()=>{dropChar(ds.id);if(C.id===ds.id)C=clean(Object.values(lib.chars)[0]);render(true)});
+    case 'del':return confirmDlg(`Delete ${esc(called(lib.chars[ds.id],'this character'))}? This can’t be undone.`,()=>{dropChar(ds.id);if(C.id===ds.id)C=clean(Object.values(lib.chars)[0]);render(true)});
     case 'import':return importDlg();
     case 'copycode':return copy(charFile(),b,'Copied');
     case 'copytext':return copy($('#sheet').innerText,b,'Copied');
@@ -819,7 +828,7 @@ document.addEventListener('click',async e=>{
     case 'dlzip':return dlZip(b);
     case 'dlblank':return dlBlank(b);
     case 'print':window.print();return;
-    case 'dlcode':return saveFile(new Blob([charFile()],{type:'application/json'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
+    case 'dlcode':return saveFile(new Blob([charFile()],{type:'application/json'}),called(C,'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.json');
     case 'closedlg':closeDlg();return;
   }
   render(true);
@@ -940,7 +949,7 @@ async function importAll(list,group){
     const raw=parsed(text);
     if(!raw){notes.push(`${from} isn’t an Ego Fabber character${group||from!=='That'?' file':' code'}.`);continue}
     if(+raw.format>FORMAT){notes.push(`${from} was made by a newer version of Ego Fabber than this one.`);continue}
-    const n=clean(raw),name=n.name||'Unnamed';delete n.resleeve;
+    const n=clean(raw),name=called(n);delete n.resleeve;
     if(saved)loadLib();
     const old=lib.chars[n.id];
     if(old){
@@ -963,15 +972,15 @@ async function importAll(list,group){
 function askImport(old,n,eq){
   const row=(t,c)=>`<p><b>${t}:</b> ${esc(c.morph||'no morph')}<span class="note"> · saved ${new Date(c.updated).toLocaleString([],{dateStyle:'short',timeStyle:'short'})}</span></p>`;
   return new Promise(ok=>{
-    showDlg(`<h3>You already have ${esc(n.name||'this character')}</h3>${row('Saved here',old)}${row('The file',n)}<p class="note">${eq?'They’re the same.':'They’re different. Replacing can’t be undone.'}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-v="skip">Don’t import</button><button class="btn" data-v="both">Keep both</button>${eq?'':'<button class="btn" data-v="replace">Replace</button>'}</div>`);
+    showDlg(`<h3>You already have ${esc(called(n,'this character'))}</h3>${row('Saved here',old)}${row('The file',n)}<p class="note">${eq?'They’re the same.':'They’re different. Replacing can’t be undone.'}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-v="skip">Don’t import</button><button class="btn" data-v="both">Keep both</button>${eq?'':'<button class="btn" data-v="replace">Replace</button>'}</div>`);
     settle=ok;
     dlg.querySelectorAll('[data-v]').forEach(b=>{b.onclick=()=>closeDlg(b.dataset.v)});
   });
 }
 async function dlSheet(){
   const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(C.name||'Character')}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>${css.replace(/<\//g,'<\\/')}body{padding:20px;max-width:1000px;margin:auto}</style></head><body>${$('#sheet').outerHTML}<p class="credit">Eclipse Phase Second Edition © Posthuman Studios, CC BY-NC-SA 4.0. Unofficial fan tool.</p></body></html>`;
-  const fn=(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.html',blob=new Blob([html],{type:'text/html'});
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(called(C,'Character'))}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>${css.replace(/<\//g,'<\\/')}body{padding:20px;max-width:1000px;margin:auto}</style></head><body>${$('#sheet').outerHTML}<p class="credit">Eclipse Phase Second Edition © Posthuman Studios, CC BY-NC-SA 4.0. Unofficial fan tool.</p></body></html>`;
+  const fn=called(C,'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.html',blob=new Blob([html],{type:'text/html'});
   return saveFile(blob,fn);
 }
 async function offlineHtml(){
@@ -1069,10 +1078,11 @@ function pdfValues(){
     if(lines.length)notes.push(...lines);
   }
   // The sheet has three lines for forks; any others go in the notes box.
-  const forks=activeForks(),kind=x=>x.fork.type==='beta'?'Beta':'Alpha';
-  forks.slice(0,3).forEach((x,i)=>Object.assign(v,{[`fork${i+1}_name`]:x.name,[`fork${i+1}_type`]:kind(x),[`fork${i+1}_notes`]:x.morph}));
-  if(forks.length>3)notes.unshift('More forks: '+forks.slice(3).map(x=>`${x.name} (${kind(x)}${x.morph?', '+x.morph:''})`).join(', '));
-  if(C.fork)notes.unshift(`${kind(C)} fork of ${C.fork.name}${beta()?': '+BETA:''}.`);
+  const forks=activeForks();
+  forks.slice(0,3).forEach((x,i)=>Object.assign(v,{[`fork${i+1}_name`]:x.name,[`fork${i+1}_type`]:forkTag(x),[`fork${i+1}_notes`]:x.morph}));
+  if(forks.length>3)notes.unshift('More forks: '+forks.slice(3).map(x=>`${x.name}, ${forkTag(x)}${x.morph?` (${x.morph})`:''}`).join(', '));
+  v.fork=forkTag();
+  if(C.fork)notes.unshift(`${forkTag()} of ${C.fork.name}${beta()?': '+BETA:''}.`);
   v.additional_notes=notes.join('\n');
   return v;
 }
@@ -1160,8 +1170,8 @@ async function dlPdf(b){
   const say=t=>{const e=$('#dlpdf-msg');if(e)e.textContent=t};
   b.disabled=true;say('');
   try{
-    const file=new Uint8Array(await(await sheetPdf()).arrayBuffer()),r=fillPdf(file,pdfValues(),(C.name||'Character')+' - Eclipse Phase');
-    await saveFile(new Blob([r.bytes],{type:'application/pdf'}),(C.name||'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.pdf');
+    const file=new Uint8Array(await(await sheetPdf()).arrayBuffer()),r=fillPdf(file,pdfValues(),called(C,'Character')+' - Eclipse Phase');
+    await saveFile(new Blob([r.bytes],{type:'application/pdf'}),called(C,'character').replace(/[^\w -]/g,'')+' - Eclipse Phase.pdf');
     const odd=[...JSON.stringify(C)].some(c=>!pdfCode(c))?'Some letters aren’t in the PDF’s font and print as question marks. ':'';
     if(odd)say(odd);
     if(r.cut.length)say(odd+`Too long to show in full on the PDF: ${r.cut.map(n=>n.replace(/_/g,' ')).join(', ')}. Click into the box in the PDF to read the rest.`);
