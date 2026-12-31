@@ -20,7 +20,7 @@ A step-by-step character creation app for **Eclipse Phase Second Edition**, buil
 
 ## Blank character sheet
 
-[Download EgoFabber Character Sheet V1.3](EgoFabber%20Character%20Sheet%20V1.3.pdf), a two-page PDF you can type into or print. It's also under **Downloads** on the app's Start screen, and it's built into the offline copy.
+[Download the EgoFabber Character Sheet](EgoFabber%20Character%20Sheet.pdf), currently V1.3, a two-page PDF you can type into or print. It's also under **Downloads** on the app's Start screen, and it's built into the offline copy.
 
 ## Earlier versions
 
@@ -31,7 +31,7 @@ Past versions are archived under [Releases](https://github.com/hosidax/EgoFabber
 - `index.html`: the app
 - `data.json`: the rules data the app reads
 - `Ego Fabber - Core Rules Only - Version 1.2.4.zip`: the offline copy
-- `EgoFabber Character Sheet V1.3.pdf`: the blank fillable character sheet
+- `EgoFabber Character Sheet.pdf`: the blank fillable character sheet. Its version is printed in its footer, so the file name stays the same.
 
 ## Credits and license
 
